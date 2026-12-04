@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://reallismkr.github.io/todaybrief/sitemap.xml
+Sitemap: https://todaybrief.kr/sitemap.xml
