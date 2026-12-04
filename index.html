@@ -6,6 +6,7 @@
   <title>투데이브리프 (TODAY BRIEF) — 생활경제·지원금·건강·이슈를 가장 명확하게 정리하는 디지털 브리핑 매거진</title>
   <meta name="description" content="생활경제·지원금·건강·이슈를 가장 명확하게 정리하는 디지털 브리핑 매거진">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="canonical" href="https://todaybrief.kr/">
   <link rel="alternate" type="application/rss+xml" title="투데이브리프 RSS" href="https://todaybrief.kr/rss.xml">
   <meta property="og:locale" content="ko_KR">
@@ -46,58 +47,153 @@
         <a href="/category/health/">건강·생활</a>
         <a href="/category/issue/">이슈·밀리터리</a>
       </nav>
+      <a class="header-cta" href="/contact/">제보 · 문의</a>
     </div>
   </header>
 
   <main>
     
     <section class="hero">
-      <div class="container">
-        <span class="hero-kicker">TODAY BRIEF · DIGITAL MAGAZINE</span>
-        <h1>복잡한 정책·금융·건강·이슈,<br>핵심만 정확하게 브리핑합니다.</h1>
-        <p>생활경제·지원금·건강·이슈를 가장 명확하게 정리하는 디지털 브리핑 매거진. 모든 기사는 공식 원문과 검증된 출처를 바탕으로 작성됩니다.</p>
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-kicker"><span class="live-dot"></span>TODAY BRIEF · DIGITAL MAGAZINE</span>
+          <h1>복잡한 정책·금융·건강·이슈,<br>핵심만 정확하게 브리핑합니다.</h1>
+          <p>생활경제·지원금·건강·이슈를 가장 명확하게 정리하는 디지털 브리핑 매거진. 모든 기사는 공식 원문과 검증된 출처를 바탕으로 매일 업데이트됩니다.</p>
+        </div>
+        <aside class="status-card" aria-label="오늘의 브리핑 현황">
+          <div class="status-top">
+            <span class="status-live"><span class="live-dot"></span>LIVE BRIEFING</span>
+            <span id="live-kst-date">2026.12.05</span>
+          </div>
+          <div class="status-metrics">
+            <div class="metric-box">
+              <span class="metric-label">연말 신청·납입 마감</span>
+              <span class="metric-val highlight" id="live-dday">D-26 (12/31)</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label">정기 업데이트</span>
+              <span class="metric-val">매일 09:00 KST</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label">최근 발행일</span>
+              <span class="metric-val">2026.12.04</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label">팩트체크 원칙</span>
+              <span class="metric-val">공식 원문 100%</span>
+            </div>
+          </div>
+        </aside>
       </div>
     </section>
-    
-        <section class="section">
-          <div class="container">
-            <div class="section-head">
-              <h2>최신 브리핑</h2>
-            </div>
-            <div class="grid"><article class="card">
-  <a href="/posts/2026-pension-irp-tax-credit/">
-    <div class="card-thumb"><img src="/images/2026-pension-irp-tax-credit.jpg" alt="연말정산 연금저축과 IRP 세액공제 계획을 점검하는 데스크 환경" loading="lazy" decoding="async"></div>
-    <div class="card-body">
-      <span class="badge">금융·절세</span>
-      <h3 class="card-title">2026 연말정산 연금저축·IRP 세액공제 한도 총정리: 12월 31일 전 최대 148만 5천 원 환급 조건과 주의사항</h3>
-      <p class="card-desc">2026년 귀속 연말정산 연금저축(600만 원)과 IRP 합산 900만 원 세액공제 한도, 총급여별 공제율(16.5%·13.2%), ISA 만기 전환 추가 300만 원 특례 및 12월 31일 납입 마감 주의사항을 정리했습니다.</p>
-      <div class="card-meta">2026-12-04 · 투데이브리프 편집팀</div>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>최신 브리핑</h2>
+        </div>
+        <div class="toolbar">
+          <div class="filter-tabs" role="tablist" aria-label="카테고리 필터">
+            <button class="filter-btn active" type="button" data-filter="all">전체</button><button class="filter-btn" type="button" data-filter="policy">지원금·정책</button><button class="filter-btn" type="button" data-filter="finance">금융·절세</button><button class="filter-btn" type="button" data-filter="health">건강·생활</button><button class="filter-btn" type="button" data-filter="issue">이슈·밀리터리</button>
+          </div>
+          <input class="search-input" id="tb-search" type="search" placeholder="키워드 검색 (예: 연금저축, 바우처)" aria-label="기사 검색">
+        </div>
+        <div id="tb-feed">
+          <a class="lead-card" href="/posts/2026-pension-irp-tax-credit/" data-cat="finance" data-search="2026 연말정산 연금저축·irp 세액공제 한도 총정리: 12월 31일 전 최대 148만 5천 원 환급 조건과 주의사항 2026년 귀속 연말정산 연금저축(600만 원)과 irp 합산 900만 원 세액공제 한도, 총급여별 공제율(16.5%·13.2%), isa 만기 전환 추가 300만 원 특례 및 12월 31일 납입 마감 주의사항을 정리했습니다. 연금저축 irp 세액공제 2026 연말정산 연말정산 환급 isa 만기 전환 금융·절세">
+  <div class="lead-thumb"><img src="/images/2026-pension-irp-tax-credit.jpg" alt="연말정산 연금저축과 IRP 세액공제 계획을 점검하는 데스크 환경" fetchpriority="high"></div>
+  <div class="lead-body">
+    <div class="badges-row"><span class="badge">금융·절세</span><span class="badge-num">최대 148.5만 원 환급</span><span class="badge-deadline">12/31 납입 마감</span></div>
+    <h3 class="lead-title">2026 연말정산 연금저축·IRP 세액공제 한도 총정리: 12월 31일 전 최대 148만 5천 원 환급 조건과 주의사항</h3>
+    <p class="lead-desc">2026년 12월 31일까지 연금저축(최대 600만 원)과 IRP를 합산해 900만 원을 납입하면 총급여 5,500만 원 이하는 16.5%(최대 148만 5,000원), 초과는 13.2%(최대 118만 8,000원)를 세액공제받을 수 있습니다. ISA 만기 자금을 60일 내 이전하면 최대 300만 원이 추가 공제됩니다.</p>
+    <div class="card-meta">
+      <span>편집팀 리드 브리핑 · 2026-12-04</span>
+      <span>3분 읽기</span>
     </div>
-  </a>
-</article>
-<article class="card">
+  </div>
+</a>
+          <div class="grid" id="post-grid"><article class="card" data-cat="policy" data-search="2026 에너지바우처 신청방법 총정리: 12월 31일 마감 전 가구별 최대 70만 원 지원 조건과 사용기한 2026년 에너지바우처 신청방법, 12월 31일 마감 일정, 가구원 수별 지원금액(29만 5,200원~70만 1,300원), 자동 갱신 여부와 2027년 5월 31일 동절기 사용기한까지 공식 기준으로 정리했습니다. 에너지바우처 에너지바우처 신청방법 난방비 지원금 2026 지원금 복지로 지원금·정책">
   <a href="/posts/2026-energy-voucher-guide/">
     <div class="card-thumb"><img src="/images/2026-energy-voucher-guide.jpg" alt="겨울철 따뜻한 거실 난방 환경과 에너지바우처 지원 안내" loading="lazy" decoding="async"></div>
     <div class="card-body">
-      <span class="badge">지원금·정책</span>
+      <div class="badges-row"><span class="badge">지원금·정책</span><span class="badge-num">최대 70.1만 원 지원</span><span class="badge-deadline">12/31 신청 마감</span></div>
       <h3 class="card-title">2026 에너지바우처 신청방법 총정리: 12월 31일 마감 전 가구별 최대 70만 원 지원 조건과 사용기한</h3>
       <p class="card-desc">2026년 에너지바우처 신청방법, 12월 31일 마감 일정, 가구원 수별 지원금액(29만 5,200원~70만 1,300원), 자동 갱신 여부와 2027년 5월 31일 동절기 사용기한까지 공식 기준으로 정리했습니다.</p>
-      <div class="card-meta">2026-12-04 · 투데이브리프 편집팀</div>
+      <div class="card-meta">
+        <span>2026-12-04</span>
+        <span>3분 읽기</span>
+      </div>
     </div>
   </a>
 </article></div>
-          </div>
-        </section>
-    <section class="section" style="padding-top:12px;">
+        </div>
+        <p id="tb-empty" style="display:none;color:#64748B;padding:24px 0;">조건에 맞는 브리핑이 아직 없습니다. 다른 키워드나 전체 탭을 확인해 보세요.</p>
+      </div>
+    </section>
+
+    
+    <section class="dark-band" aria-label="12월 마감 임박 체크리스트">
+      <div class="container">
+        <div class="dark-band-head">
+          <h2>12월 31일 마감 임박 · 꼭 챙겨야 할 핵심 브리핑</h2>
+          <span>연말 마감까지 D-26</span>
+        </div>
+        <div class="deadline-grid">
+          <a class="deadline-item" href="/posts/2026-pension-irp-tax-credit/"><span class="deadline-pill">12/31 납입 마감</span><h3>2026 연말정산 연금저축·IRP 세액공제 한도 총정리: 12월 31일 전 최대 148만 5천 원 환급 조건과 주의사항</h3><p>최대 148.5만 원 환급 · 2026년 귀속 연말정산 연금저축(600만 원)과 IRP 합산 900만 원 세액공제 한도, 총급여별 공제율(16.5%·13.2%), ISA ...</p></a><a class="deadline-item" href="/posts/2026-energy-voucher-guide/"><span class="deadline-pill">12/31 신청 마감</span><h3>2026 에너지바우처 신청방법 총정리: 12월 31일 마감 전 가구별 최대 70만 원 지원 조건과 사용기한</h3><p>최대 70.1만 원 지원 · 2026년 에너지바우처 신청방법, 12월 31일 마감 일정, 가구원 수별 지원금액(29만 5,200원~70만 1,300원), 자동 갱신 여부...</p></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
       <div class="container">
         <div class="section-head">
           <h2>섹션 안내</h2>
         </div>
         <div class="cat-grid">
-          <a class="cat-box" href="/category/policy/"><h3>지원금·정책 <span style="font-size:13px;color:#0f766e;font-weight:700;">(1)</span></h3><p>정부·지자체 지원금, 복지 혜택, 마감 일정과 실제 신청 조건을 공식 원문 기준으로 정리합니다.</p></a><a class="cat-box" href="/category/finance/"><h3>금융·절세 <span style="font-size:13px;color:#0f766e;font-weight:700;">(1)</span></h3><p>연말정산, 세액공제, 예적금·금리, 생활비 절약까지 돈이 되는 실전 금융 정보를 다룹니다.</p></a><a class="cat-box" href="/category/health/"><h3>건강·생활 <span style="font-size:13px;color:#0f766e;font-weight:700;">(0)</span></h3><p>계절별 건강 관리, 식습관, 의학·영양 근거 기반의 실생활 건강 가이드를 제공합니다.</p></a><a class="cat-box" href="/category/issue/"><h3>이슈·밀리터리 <span style="font-size:13px;color:#0f766e;font-weight:700;">(0)</span></h3><p>주요 시사·방송 이슈와 K-방산·세계 군사·공학 트렌드를 깊이 있게 해설합니다.</p></a>
+          <a class="cat-box" href="/category/policy/"><h3>지원금·정책 <span style="font-size:12.5px;color:#0F766E;font-weight:700;">1편</span></h3><p>정부·지자체 지원금, 복지 혜택, 마감 일정과 실제 신청 조건을 공식 원문 기준으로 정리합니다.</p></a><a class="cat-box" href="/category/finance/"><h3>금융·절세 <span style="font-size:12.5px;color:#0F766E;font-weight:700;">1편</span></h3><p>연말정산, 세액공제, 예적금·금리, 생활비 절약까지 돈이 되는 실전 금융 정보를 다룹니다.</p></a><a class="cat-box" href="/category/health/"><h3>건강·생활</h3><p>계절별 건강 관리, 식습관, 의학·영양 근거 기반의 실생활 건강 가이드를 제공합니다.</p></a><a class="cat-box" href="/category/issue/"><h3>이슈·밀리터리</h3><p>주요 시사·방송 이슈와 K-방산·세계 군사·공학 트렌드를 깊이 있게 해설합니다.</p></a>
         </div>
       </div>
     </section>
+
+    <script>
+    (function(){
+      var days=['일','월','화','수','목','금','토'];
+      var now=new Date();
+      var y=now.getFullYear(), m=String(now.getMonth()+1).padStart(2,'0'), d=String(now.getDate()).padStart(2,'0');
+      var elDate=document.getElementById('live-kst-date');
+      if(elDate) elDate.textContent=y+'.'+m+'.'+d+' ('+days[now.getDay()]+')';
+      var end=new Date(y,11,31);
+      var diff=Math.max(0,Math.ceil((end-new Date(y,now.getMonth(),now.getDate()))/86400000));
+      var elD=document.getElementById('live-dday');
+      if(elD) elD.textContent='D-'+diff+' (12/31)';
+
+      var curCat='all';
+      var btns=document.querySelectorAll('.filter-btn');
+      var inp=document.getElementById('tb-search');
+      var items=document.querySelectorAll('#tb-feed [data-cat]');
+      var empty=document.getElementById('tb-empty');
+      function applyFilter(){
+        var q=(inp.value||'').trim().toLowerCase();
+        var shown=0;
+        items.forEach(function(el){
+          var okCat=(curCat==='all')||(el.getAttribute('data-cat')===curCat);
+          var okQ=(!q)||(el.getAttribute('data-search')||'').indexOf(q)!==-1;
+          var vis=okCat&&okQ;
+          el.style.display=vis?'':'none';
+          if(vis) shown++;
+        });
+        if(empty) empty.style.display=shown===0?'block':'none';
+      }
+      btns.forEach(function(b){
+        b.addEventListener('click',function(){
+          btns.forEach(function(x){x.classList.remove('active');});
+          b.classList.add('active');
+          curCat=b.getAttribute('data-filter');
+          applyFilter();
+        });
+      });
+      if(inp) inp.addEventListener('input',applyFilter);
+    })();
+    </script>
     
   </main>
 
@@ -105,7 +201,7 @@
     <div class="container">
       <div class="footer-top">
         <div>
-          <strong style="color:#0f172a;font-size:15px;">TODAY BRIEF · 투데이브리프</strong><br>
+          <strong style="color:#14201B;font-size:15px;">TODAY BRIEF · 투데이브리프</strong><br>
           <span>생활경제·지원금·건강·이슈를 가장 명확하게 정리하는 디지털 브리핑 매거진</span>
         </div>
         <div class="footer-links">
@@ -119,6 +215,5 @@
       <div>운영: IOG (아이오지) · 편집 문의: reallismkr@gmail.com · &copy; 2026 TODAY BRIEF. All rights reserved.</div>
     </div>
   </footer>
-  <script>try{if(!navigator.webdriver&&location.hostname!=='localhost'&&location.hostname!=='127.0.0.1'){var d=new Date(Date.now()+32400000).toISOString().slice(0,10);fetch('https://abacus.jasoncameron.dev/hit/iog-todaybrief-kr/total',{mode:'no-cors',keepalive:true});fetch('https://abacus.jasoncameron.dev/hit/iog-todaybrief-kr/d-'+d,{mode:'no-cors',keepalive:true});}}catch(e){}</script>
 </body>
 </html>
