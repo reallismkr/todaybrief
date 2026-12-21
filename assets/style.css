@@ -876,6 +876,98 @@ th { background: var(--surface); font-weight: 700; color: var(--ink); white-spac
   .tb-calc-grid { grid-template-columns: 1fr; gap: 10px; }
   .tb-calc-res { grid-template-columns: 1fr; gap: 8px; }
 }
+/* 공용 고체류 맞춤 프롬프트 조립·복사 박스 (.tb-prompt-box) */
+.tb-prompt-box {
+  margin: 26px 0 30px;
+  padding: 20px 20px 18px;
+  background: #ffffff;
+  border: 1.5px solid #99f6e4;
+  border-radius: 16px;
+  box-shadow: 0 8px 26px rgba(15, 118, 110, 0.08);
+}
+.tb-prompt-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.tb-prompt-title {
+  font-size: 17px;
+  font-weight: 800;
+  color: #0f172a;
+}
+.tb-prompt-warn {
+  margin: 0 0 14px;
+  padding: 11px 14px;
+  background: #fffbeb;
+  border-left: 4px solid #f59e0b;
+  border-radius: 8px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #78350f;
+}
+.tb-prompt-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.tb-prompt-tab {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1.5px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+.tb-prompt-tab.is-active {
+  background: #0f766e;
+  border-color: #0f766e;
+  color: #ffffff;
+}
+.tb-prompt-code {
+  margin: 0 0 12px;
+  padding: 16px;
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 12px;
+  font-family: Consolas, 'Pretendard Variable', monospace;
+  font-size: 13.5px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 320px;
+  overflow-y: auto;
+}
+.tb-prompt-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.tb-prompt-copy {
+  padding: 11px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #0f766e;
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+}
+.tb-prompt-copy:hover { background: #0d9488; }
+.tb-prompt-toast {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f766e;
+}
 .faq-list {
   display: flex;
   flex-direction: column;
