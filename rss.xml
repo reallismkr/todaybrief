@@ -6,6 +6,20 @@
     <description>생활경제·지원금·건강·이슈를 가장 명확하게 정리하는 디지털 브리핑 매거진</description>
     <language>ko</language>
     <item>
+      <title>3시간 걸리던 주간 보고서, 클로드 폴더 하나로 12분 컷 세팅법</title>
+      <link>https://todaybrief.kr/posts/weekly-report-3hours-to-12min-claude-folder-guide/</link>
+      <guid>https://todaybrief.kr/posts/weekly-report-3hours-to-12min-claude-folder-guide/</guid>
+      <pubDate>Mon, 21 Dec 2026 09:00:00 +0900</pubDate>
+      <description>매주 3시간 걸리는 주간 업무 보고서를 클로드(Claude) 프로젝트 폴더 1회 세팅으로 12분 만에 끝내는 3단계 워크플로우, 날것 메모 변환 프롬프트, 팀장님 반박 질문을 사전 방어하는 Red-Team 히든 킥을 정리했습니다.</description>
+    </item>
+    <item>
+      <title>클로드 공식 해커톤 1등 프롬프트 3줄 공식, 목표·Few-shot·자가검증</title>
+      <link>https://todaybrief.kr/posts/claude-hackathon-1st-prompt-3line-formula/</link>
+      <guid>https://todaybrief.kr/posts/claude-hackathon-1st-prompt-3line-formula/</guid>
+      <pubDate>Mon, 21 Dec 2026 09:00:00 +0900</pubDate>
+      <description>클로드 공식 프롬프트 엔지니어링과 해커톤 우승 패턴을 압축한 3줄 공식(목표·독자 + Few-shot + 자가검증 루프), 직무별 복붙 템플릿, 1줄 요청을 10초 만에 개조하는 프롬프트 오토-튜너 히든 킥을 정리했습니다.</description>
+    </item>
+    <item>
       <title>클로드 깔자마자 안 켜면 반만 쓰는 딱 4가지 세팅과 실무 프롬프트</title>
       <link>https://todaybrief.kr/posts/claude-4-essential-settings-styles-artifacts-projects-thinking/</link>
       <guid>https://todaybrief.kr/posts/claude-4-essential-settings-styles-artifacts-projects-thinking/</guid>
@@ -200,20 +214,6 @@
       <guid>https://todaybrief.kr/posts/2026-2027-city-gas-saving-cashback/</guid>
       <pubDate>Sat, 12 Dec 2026 09:00:00 +0900</pubDate>
       <description>2026·2027 동절기 도시가스 절약 캐시백 신청기간(12월~2027년 3월), 절감률별 현금 환급 단가(최대 200원/㎥), 기온 보정계수 원리, 이사·고객식별번호·명의변경 누락 탈락 함정과 중앙난방 아파트 단체 가입 절차를 정리했습니다.</description>
-    </item>
-    <item>
-      <title>수면무호흡증 양압기 건강보험: 수면다원검사 비용과 90일 순응도 탈락</title>
-      <link>https://todaybrief.kr/posts/2026-sleep-apnea-cpap-insurance-compliance/</link>
-      <guid>https://todaybrief.kr/posts/2026-sleep-apnea-cpap-insurance-compliance/</guid>
-      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
-      <description>수면무호흡증(G47.3) 수면다원검사 건강보험 본인부담금(20%) 및 단순 코골이(R06.5) 비급여 기준, 양압기 월 대여료(15,200원~), 90일 순응기간(연속 30일 중 21일 4시간) 실패 시 180일 재처방 유예와 실손보험 청구 가능 여부를 정리했습니다.</description>
-    </item>
-    <item>
-      <title>천궁-2 사우디 조기인도와 L-SAM: UAE 96% 요격 3중 방공망 해부</title>
-      <link>https://todaybrief.kr/posts/2026-cheongung2-uae-lsam-multi-layered-air-defense/</link>
-      <guid>https://todaybrief.kr/posts/2026-cheongung2-uae-lsam-multi-layered-air-defense/</guid>
-      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
-      <description>2026년 11월 사우디의 천궁-II 2027년 조기 인도 타진과 UAE 실전 약 96% 요격 성과, 한화·EDGE L-SAM 텀시트 체결 배경, 콜드론치·측추력기·천광 레이저까지 이어지는 한국형 3중 방공망 공학을 분석했습니다.</description>
     </item>
   </channel>
 </rss>
