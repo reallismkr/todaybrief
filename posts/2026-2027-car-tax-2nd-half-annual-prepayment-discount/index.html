@@ -419,6 +419,20 @@
     var openBtn=e.target.closest('[data-open-search]');
     if(openBtn){openSearch(openBtn.getAttribute('data-search-query')||'');return;}
     if(e.target===modal||e.target.closest('[data-close-search]')){closeSearch();return;}
+    var promptCopyBtn=e.target.closest('.tb-prompt-copy, button[id^="tbKickCopy"]');
+    if(promptCopyBtn){
+      if(!promptCopyBtn.getAttribute('data-orig-label')){
+        promptCopyBtn.setAttribute('data-orig-label',promptCopyBtn.textContent);
+      }
+      var origLabel=promptCopyBtn.getAttribute('data-orig-label');
+      promptCopyBtn.classList.add('is-copied');
+      promptCopyBtn.textContent='✅ 복사 완료! 바로 붙여넣기 하세요';
+      if(promptCopyBtn._copyTimer)clearTimeout(promptCopyBtn._copyTimer);
+      promptCopyBtn._copyTimer=setTimeout(function(){
+        promptCopyBtn.classList.remove('is-copied');
+        promptCopyBtn.textContent=origLabel;
+      },2400);
+    }
     var copyBtn=e.target.closest('[data-copy-url]');
     if(copyBtn){
       var url=copyBtn.getAttribute('data-copy-url');

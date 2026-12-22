@@ -165,13 +165,46 @@
             </div>
             <figure class="article-hero"><img src="/images/claude-4-essential-settings-styles-artifacts-projects-thinking.jpg" alt="딥 틸과 민트 빛으로 연결된 4개의 AI 워크스페이스 세팅 모듈 3D 에디토리얼 일러스트" width="1200" height="675" fetchpriority="high" decoding="async"></figure>
             <div class="summary-box"><strong>핵심 요약</strong><p>클로드를 기본값 그대로 쓰면 매번 &#x27;표로 정리해줘&#x27;, &#x27;우리 회사 말투로 바꿔줘&#x27;를 반복 입력하느라 시간과 5시간 메시지 한도를 절반 이상 낭비하게 됩니다. 개인 선호 지침(Personal Preferences · 구 Styles), Artifacts(우측 실시간 문서·UI 렌더링), Projects(회사 양식·규칙 상시 탑재), Extended Thinking(복잡한 기획·코딩 선별 ON) 4가지만 먼저 세팅하면 같은 질문으로도 실무 결과물 밀도가 3배 이상 달라집니다.</p></div>
-            <details class="toc-box" open><summary class="toc-summary"><span>목차 (5개 항목)</span><span style="font-size:12px;color:#64748b;">접기/펼치기</span></summary><ol class="toc-list"><li><a href="#sec-1">1. 기본값 클로드 vs 4가지 세팅 완료 후 실무 차이</a></li><li><a href="#sec-2">2. 안 켜면 반만 쓰는 클로드 핵심 세팅 4단계 &amp; 실무 함정</a></li><li><a href="#sec-3">3. 바로 복사해 쓰는 직무별 클로드 Projects + Styles 마스터 프롬프트</a></li><li><a href="#sec-4">4. 🔥 공짜로 풀기 아까운 오늘의 히든 킥 — 3분 메타-온보딩 프롬프트</a></li><li><a href="#sec-5">자주 묻는 질문 (FAQ)</a></li></ol></details>
+            <details class="toc-box" open><summary class="toc-summary"><span>목차 (4개 항목)</span><span style="font-size:12px;color:#64748b;">접기/펼치기</span></summary><ol class="toc-list"><li><a href="#sec-1">2. 안 켜면 반만 쓰는 클로드 핵심 세팅 4단계 &amp; 실무 함정</a></li><li><a href="#sec-2">3. 바로 복사해 쓰는 직무별 클로드 Projects + Styles 마스터 프롬프트</a></li><li><a href="#sec-3">4. 🔥 공짜로 풀기 아까운 오늘의 히든 킥 — 3분 메타-온보딩 프롬프트</a></li><li><a href="#sec-4">자주 묻는 질문 (FAQ)</a></li></ol></details>
             <div class="article-body">
               <p>클로드(Claude)에 가입하고 유료 플랜까지 결제했는데도 “챗GPT랑 별 차이 없던데요?”라고 말하는 사용자의 90%는 <strong>초기 세팅 4가지를 단 하나도 건드리지 않은 기본 상태</strong>로 채팅창만 열고 있습니다. 기본값 클로드는 매 대화마다 사용자를 처음 만난 사람으로 취급하기 때문에, 어제 알려준 보고서 양식·말투·금지 표현을 오늘 또다시 설명해야 합니다.</p>
 <p>이 글에서는 클로드를 깔자마자 켜야 하는 <strong>핵심 세팅 4가지(<code>개인 선호 지침(구 Styles)</code> · <code>Artifacts</code> · <code>Projects</code> · <code>Extended Thinking</code>)</strong>의 정확한 작동 원리와 실무에서 가장 많이 한도를 날리는 함정, 바로 복사해 쓰는 <strong>직무별 맞춤 세팅 프롬프트</strong>, 그리고 맨 마지막에 <strong>내 과거 글·업무 패턴을 3분 만에 역추출해 <code>개인 선호 지침 + Projects</code> 마스터 지침서를 클로드가 스스로 짜게 만드는 메타-온보딩 히든 킥</strong>까지 정리했습니다.</p>
 <hr>
-<h2 id="sec-1">1. 기본값 클로드 vs 4가지 세팅 완료 후 실무 차이</h2>
-<p>프롬프트 한 줄을 복사하기 전에, 왜 이 4가지 세팅이 단순 편의 기능이 아니라 <strong>출력 품질과 메시지 한도(5시간 사용량)를 가르는 핵심 스위치</strong>인지부터 비교해 보겠습니다.</p>
+<section class="tb-info-card" aria-label="AI #01 3초 핵심 인포메이션 카드">
+  <div class="tb-info-head">
+    <span class="tb-info-badge">AI #01 · 3초 요약 카드</span>
+    <span class="tb-info-sub">클로드 기본 세팅 4종 한눈에 보기</span>
+  </div>
+  <div class="tb-info-grid">
+    <div class="tb-info-cell">
+      <div class="tb-info-label">🎯 해결하는 문제</div>
+      <div class="tb-info-val">매번 “설명 다시 해줘” 반복 + 5시간 사용량 조기 소진</div>
+    </div>
+    <div class="tb-info-cell">
+      <div class="tb-info-label">⏱️ 세팅 시간 & 효과</div>
+      <div class="tb-info-val">딱 3분 1회 세팅 → 매 업무 수정 횟수 70% 감소</div>
+    </div>
+    <div class="tb-info-cell">
+      <div class="tb-info-label">🛠️ 필요한 도구</div>
+      <div class="tb-info-val">Claude 무료/Pro (Preferences · Projects · Artifacts · Thinking)</div>
+    </div>
+    <div class="tb-info-cell">
+      <div class="tb-info-label">🔥 맨 아래 히든 킥</div>
+      <div class="tb-info-val">내 과거 문서 2개로 문체 DNA 역설계하는 메타-온보딩 프롬프트</div>
+    </div>
+  </div>
+  <div class="tb-info-steps">
+    <div class="tb-info-step"><b>STEP 1 · 말투 고정</b>Personal Preferences에 내 어조·금지어 1회 등록</div>
+    <div class="tb-info-step"><b>STEP 2 · 폴더 분리</b>Projects에 직무별 마스터 지침 복붙</div>
+    <div class="tb-info-step"><b>STEP 3 · 3분 역설계</b>히든 킥으로 내 문서 DNA 자동 추출</div>
+  </div>
+</section>
+
+## 1. 기본값 클로드 vs 4가지 세팅 완료 후 실무 차이
+
+프롬프트 한 줄을 복사하기 전에, 왜 이 4가지 세팅이 단순 편의 기능이 아니라 **출력 품질과 메시지 한도(5시간 사용량)를 가르는 핵심 스위치**인지부터 비교해 보겠습니다.
+
+<!-- raw-html -->
 <section style="margin:22px 0 26px;padding:20px;background:#F8FAFC;border:1.5px solid #99F6E4;border-radius:16px;">
   <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
     <span style="display:inline-block;padding:4px 10px;border-radius:999px;background:#0F172A;color:#99F6E4;font-size:11.5px;font-weight:800;letter-spacing:.04em;">AI #01 · BEFORE / AFTER</span>
@@ -212,7 +245,7 @@
   </div>
 </section>
 <hr>
-<h2 id="sec-2">2. 안 켜면 반만 쓰는 클로드 핵심 세팅 4단계 &amp; 실무 함정</h2>
+<h2 id="sec-1">2. 안 켜면 반만 쓰는 클로드 핵심 세팅 4단계 &amp; 실무 함정</h2>
 <p>각 기능은 단순히 스위치를 켜는 것보다 <strong>“어디까지 켜고 어디서 꺼야 하는지”</strong> 경계선을 아는 것이 훨씬 중요합니다.</p>
 <h3>① 개인 선호 지침(<code>Personal Preferences</code> · 구 <code>Styles</code>) — 내 업무 말투와 출력 골격 1회 고정</h3>
 <p>기존 클로드의 독립 <code>Styles</code> 메뉴는 현재 <strong>설정(<code>Settings</code> → <code>General / Profile</code> → <code>What personal preferences should Claude consider in responses?</code>)</strong>과 워크플로우별 <strong><code>Skills</code></strong> 구조로 통합 개편되었습니다. 이 칸에 나만의 기본 문체·출력 규칙을 1회만 고정해 두면 모든 대화에서 동일한 톤이 유지됩니다. 가장 강력한 방식은 추상적으로 “전문적으로 써줘”라고 적는 것이 아니라, <strong>내가 실제로 잘 썼던 보고서·이메일·기획안 샘플 2~3개를 먼저 분석시켜 추출한 문체 규칙을 붙여넣는 것</strong>입니다.</p>
@@ -230,12 +263,17 @@
 <ul><li><strong>ON 해야 할 때</strong>: 복잡한 기획서 구조 설계, 엑셀·파이썬 수식 디버깅, 계약서·약관 리스크 교차 검토, 다단계 프롬프트 설계.</li><li><strong>OFF 해야 할 때</strong>: 이메일 다듬기, 단순 번역·요약, 회의록 오타 정리, 짧은 카피 브레인스토밍.</li></ul>
 <blockquote class="callout">⚠️ <strong>실무 함정</strong>: “비싼 기능 켜놓으면 무조건 좋겠지” 하고 Extended Thinking을 하루 종일 켜두면, 단순 번역 10번 만에 오후 3시도 안 돼서 5시간 제한 경고창을 보게 됩니다. <strong>단순 작업은 OFF + 가벼운 모델(Sonnet), 고난도 설계만 ON</strong>으로 스위칭하는 습관이 프로 사용자의 핵심입니다.</blockquote>
 <hr>
-<h2 id="sec-3">3. 바로 복사해 쓰는 직무별 클로드 <code>Projects + Styles</code> 마스터 프롬프트</h2>
+<h2 id="sec-2">3. 바로 복사해 쓰는 직무별 클로드 <code>Projects + Styles</code> 마스터 프롬프트</h2>
 <p>아래 박스에서 <strong>본인 직무 탭</strong>을 선택한 뒤 복사해 클로드 <code>Project Instructions</code>에 그대로 붙여넣으세요. <code>[대괄호]</code> 부분만 본인 업무에 맞게 10초 수정하면 즉시 실전 투입이 가능합니다.</p>
 <section class="tb-prompt-box" id="tbPromptBox01" aria-label="AI #01 직무별 클로드 프로젝트 마스터 지침 프롬프트">
   <div class="tb-prompt-head">
     <div class="tb-prompt-title">⚡ AI #01 맞춤 프롬프트 조립·복사기 (Project Instructions용)</div>
     <span style="font-size:12px;font-weight:800;color:#0F766E;background:#F0FDFA;border:1px solid #99F6E4;padding:4px 10px;border-radius:999px;">직무 선택 후 원클릭 복사</span>
+  </div>
+  <div class="tb-prompt-meta">
+    <div class="tb-prompt-meta-item"><span>🎯 언제 쓰나</span><strong>클로드 Projects 새 폴더를 처음 만들 때 1회 등록</strong></div>
+    <div class="tb-prompt-meta-item"><span>⌨️ 넣을 입력값</span><strong>[대괄호] 3곳(직무·독자·금지 표현)만 내 상황에 맞게 수정</strong></div>
+    <div class="tb-prompt-meta-item"><span>✨ 나오는 결과물</span><strong>새 채팅마다 내 기준·포맷대로 답하는 전담 AI 비서</strong></div>
   </div>
   <div class="tb-prompt-warn">
     <strong>⚠️ 붙여넣기 전 주의:</strong> 이 지침은 일반 채팅창이 아니라 <strong>Claude → Projects → Project Instructions</strong> 칸에 넣어야 매 새 채팅마다 자동 적용됩니다. <code>[대괄호]</code> 3곳만 본인 상황에 맞게 수정하세요.
@@ -341,7 +379,7 @@
 })();
 </script>
 <hr>
-<h2 id="sec-4">4. 🔥 공짜로 풀기 아까운 오늘의 히든 킥 — 3분 메타-온보딩 프롬프트</h2>
+<h2 id="sec-3">4. 🔥 공짜로 풀기 아까운 오늘의 히든 킥 — 3분 메타-온보딩 프롬프트</h2>
 <p>대부분의 사람들이 <code>개인 선호 지침(구 Styles)</code>과 <code>Projects</code>가 좋은 건 알면서도 포기하는 진짜 이유는 <strong>“내 말투와 업무 규칙을 직접 글로 정리하기가 막막해서”</strong>입니다. 이럴 때는 직접 쓰지 말고, <strong>내가 과거에 잘 썼던 글·보고서·메일 2~3개를 던져주고 클로드 스스로 나만의 <code>개인 선호 지침 + Projects</code> 마스터 지침서를 역설계하게 만드는 메타-온보딩 프롬프트</strong>를 쓰면 3분 만에 평생 쓰는 맞춤형 비서가 완성됩니다.</p>
 <section style="margin:24px 0 28px;padding:22px 20px;background:linear-gradient(135deg,#0F172A 0%,#134E4A 100%);border:1.5px solid #14B8A6;border-radius:16px;color:#F8FAFC;box-shadow:0 12px 30px rgba(15,23,42,0.16);">
   <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
@@ -350,6 +388,11 @@
   </div>
   <h3 style="margin:0 0 8px;font-size:18px;font-weight:900;color:#FFFFFF;line-height:1.35;">내 업무 DNA 3분 역설계 ‘메타-온보딩’ 마스터 프롬프트</h3>
   <p style="margin:0 0 14px;font-size:13.5px;color:#CCFBF1;line-height:1.55;">새 채팅방에 아래 프롬프트를 붙여넣고, 내가 최근에 잘 썼던 문서(이메일·보고서·블로그 글 등) 2~3개만 함께 첨부하세요. 클로드가 문체 DNA를 해부해 <strong>① 개인 선호 지침(Personal Preferences) 등록용 문체 규칙</strong>과 <strong>② Projects 등록용 업무 지침서</strong>를 바로 복붙할 수 있는 완성본으로 뽑아줍니다.</p>
+  <div class="tb-prompt-meta is-dark">
+    <div class="tb-prompt-meta-item"><span>🎯 언제 쓰나</span><strong>내 말투와 업무 규칙을 직접 쓰기 막막할 때</strong></div>
+    <div class="tb-prompt-meta-item"><span>⌨️ 넣을 입력값</span><strong>내가 잘 썼던 과거 이메일·보고서·블로그 글 2~3개</strong></div>
+    <div class="tb-prompt-meta-item"><span>✨ 나오는 결과물</span><strong>Preferences + Projects 바로 복붙용 맞춤 지침서 2종</strong></div>
+  </div>
   <pre id="tbKickCode01" style="margin:0 0 14px;padding:15px;background:rgba(15,23,42,0.85);border:1px solid rgba(153,246,228,0.28);border-radius:12px;color:#E2E8F0;font-family:Consolas,'Pretendard Variable',monospace;font-size:13px;line-height:1.65;white-space:pre-wrap;word-break:keep-all;max-height:300px;overflow-y:auto;">&lt;task&gt;
 너는 지금부터 최고 수준의 프롬프트 아키텍트다.
 내가 첨부(또는 붙여넣기)한 과거 업무 문서 2~3개를 정밀 분석해, 앞으로 클로드가 나와 똑같은 사고방식과 문체로 일할 수 있도록 [1] Claude Personal Preferences(구 Styles) 등록용 문체 규칙서와 [2] Claude Projects 등록용 마스터 지침서를 역설계해 달라.
@@ -401,7 +444,7 @@
 <ul><li><strong>Personal Preferences(구 Styles)</strong>에 회사 기밀·특정 상품명 같은 프로젝트 정보가 섞이지 않았는지 확인하세요.</li><li><strong>Projects</strong> 지식함에는 300쪽 PDF 원본 대신 핵심 규칙·합격 샘플 2~3개만 올려 한도 누수를 막으세요.</li><li><strong>Extended Thinking</strong>은 평소 꺼두고(OFF), 복잡한 기획·코드 디버깅 시점에만 선별 ON 하세요.</li></ul>
 <blockquote class="callout">👉 <strong>다음 편 예고 (<code>AI #02</code>)</strong>: 클로드 기본 세팅을 끝냈다면, 이제 <strong>ChatGPT + CapCut을 연결해 내 채널 스타일로 10분 만에 영상을 자동 편집하고 편집 스킬까지 영구 저장하는 실전 파이프라인(<a href="/ai/02/">AI #02 바로가기</a>)</strong>으로 넘어가 보세요.</blockquote>
 <hr>
-<h2 id="sec-5">자주 묻는 질문 (FAQ)</h2>
+<h2 id="sec-4">자주 묻는 질문 (FAQ)</h2>
 <div class="faq-list">
 <details class="faq-item"><summary class="faq-q"><span>Q1. 클로드 무료(Free) 플랜에서도 이 4가지 세팅을 모두 쓸 수 있나요?</span><span class="faq-chevron" aria-hidden="true"></span></summary><div class="faq-a">
 <p><code>Personal Preferences</code>(구 Styles)와 <code>Artifacts</code>는 무료 플랜에서도 바로 사용할 수 있으며, 무료 계정에서도 제한된 개수(최대 5개)의 <code>Projects</code> 생성과 기본 추론 기능을 체험할 수 있습니다. 다만 대용량 지식함 파일 연동과 고빈도 <code>Extended Thinking</code>은 5시간 사용량 한도가 넉넉한 유료 플랜(Pro 이상)에서 본격적으로 활용할 수 있으므로, 무료 사용자라면 핵심 기준서만 1~2개 압축해 넣거나 3번 프롬프트를 새 채팅 첫 메시지에 붙여넣는 방식을 권장합니다.</p>
@@ -572,6 +615,20 @@
     var openBtn=e.target.closest('[data-open-search]');
     if(openBtn){openSearch(openBtn.getAttribute('data-search-query')||'');return;}
     if(e.target===modal||e.target.closest('[data-close-search]')){closeSearch();return;}
+    var promptCopyBtn=e.target.closest('.tb-prompt-copy, button[id^="tbKickCopy"]');
+    if(promptCopyBtn){
+      if(!promptCopyBtn.getAttribute('data-orig-label')){
+        promptCopyBtn.setAttribute('data-orig-label',promptCopyBtn.textContent);
+      }
+      var origLabel=promptCopyBtn.getAttribute('data-orig-label');
+      promptCopyBtn.classList.add('is-copied');
+      promptCopyBtn.textContent='✅ 복사 완료! 바로 붙여넣기 하세요';
+      if(promptCopyBtn._copyTimer)clearTimeout(promptCopyBtn._copyTimer);
+      promptCopyBtn._copyTimer=setTimeout(function(){
+        promptCopyBtn.classList.remove('is-copied');
+        promptCopyBtn.textContent=origLabel;
+      },2400);
+    }
     var copyBtn=e.target.closest('[data-copy-url]');
     if(copyBtn){
       var url=copyBtn.getAttribute('data-copy-url');

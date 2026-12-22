@@ -165,13 +165,46 @@
             </div>
             <figure class="article-hero"><img src="/images/ai-4-agent-dreamteam-workflow-pickle-commander-guide.jpg" alt="4개의 미니멀 3D 워크스테이션 노드가 민트 빛 데이터 파이프라인으로 연결된 AI 멀티 에이전트 작업실 일러스트" width="1200" height="675" fetchpriority="high" decoding="async"></figure>
             <div class="summary-box"><strong>핵심 요약</strong><p>하나의 채팅창에 리서치·대본·자막·검수를 한꺼번에 시키면 컨텍스트가 뒤엉켜 결과물 품질이 급락합니다. 역할을 4단계(리서치 → 대본·화면 빌드 → 자막·채널 세팅 → G1/G2 최종 검수·납품)로 쪼개고, 장애 복구 규칙·XML 표준 발주서·토큰 폭주 방지 가드레일을 결합하면 1인 크리에이터도 흔들림 없는 멀티 에이전트 제작 라인을 구축할 수 있습니다. 유료 연동 툴 없이 클로드 Projects와 ChatGPT만으로 똑같이 돌리는 0원 대체 마스터 프롬프트까지 함께 제공합니다.</p></div>
-            <details class="toc-box" open><summary class="toc-summary"><span>목차 (5개 항목)</span><span style="font-size:12px;color:#64748b;">접기/펼치기</span></summary><ol class="toc-list"><li><a href="#sec-1">1. 단순 7줄 줄글 지시 vs 실무형 오케스트레이션 설계 비교</a></li><li><a href="#sec-2">2. 4인방 릴레이 아키텍처 &amp; 실무에서 꼭 막아야 할 4대 함정</a></li><li><a href="#sec-3">3. 바로 복사해 쓰는 4인방 드림팀 마스터 프롬프트 3종</a></li><li><a href="#sec-4">4. 🔥 공짜로 풀기 아까운 오늘의 히든 킥 — 유료 툴 0원 대체 오케스트레이션 프롬프트</a></li><li><a href="#sec-5">자주 묻는 질문 (FAQ)</a></li></ol></details>
+            <details class="toc-box" open><summary class="toc-summary"><span>목차 (4개 항목)</span><span style="font-size:12px;color:#64748b;">접기/펼치기</span></summary><ol class="toc-list"><li><a href="#sec-1">2. 4인방 릴레이 아키텍처 &amp; 실무에서 꼭 막아야 할 4대 함정</a></li><li><a href="#sec-2">3. 바로 복사해 쓰는 4인방 드림팀 마스터 프롬프트 3종</a></li><li><a href="#sec-3">4. 🔥 공짜로 풀기 아까운 오늘의 히든 킥 — 유료 툴 0원 대체 오케스트레이션 프롬프트</a></li><li><a href="#sec-4">자주 묻는 질문 (FAQ)</a></li></ol></details>
             <div class="article-body">
               <p>최근 1인 크리에이터와 마케터 사이에서 <strong>“리서치·대본·자막·검수를 AI 4명에게 릴레이로 맡기는 드림팀 작업실”</strong>이 큰 화제를 모으고 있습니다. 대시보드 화면에서 4개의 AI 노드가 순서대로 불이 켜지며 릴스 영상과 썸네일, 스레드 초안까지 구글 드라이브에 자동으로 납품하는 구조는 분명 매력적입니다.</p>
 <p>하지만 시중에 떠도는 7줄짜리 단순 줄글 지시문만 그대로 복사해 실행하면 실전에서는 10번 중 7번이 중간에 멈춥니다. <strong>1단계 리서치 링크가 깨졌을 때 복구 규칙이 없고, 2단계 대본이 59초를 넘겨도 걸러내는 검수 게이트가 없으며, 3초 폴링·재시도가 무한 루프에 빠져 토큰과 API 비용이 폭주</strong>하기 때문입니다. 이 글에서는 4인방 릴레이 작업실의 핵심 구조를 <strong>장애 복구 · G1/G2 자동 품질 게이트 · XML 표준 발주서 · 토큰 폭주 방지 가드레일</strong>까지 10배 업그레이드해 정리하고, 마지막에 <strong>별도 유료 에이전트 플랫폼 가입 없이 클로드 + ChatGPT만으로 똑같이 돌리는 0원 대체 오케스트레이션 히든 킥</strong>까지 제공합니다.</p>
 <hr>
-<h2 id="sec-1">1. 단순 7줄 줄글 지시 vs 실무형 오케스트레이션 설계 비교</h2>
-<p>멀티 에이전트 파이프라인의 성패는 “캐릭터가 귀엽게 움직이느냐”가 아니라, <strong>중간 단계에서 오류가 났을 때 스스로 멈추고 복구할 수 있는가</strong>에 달려 있습니다.</p>
+<section class="tb-info-card" aria-label="AI #03 3초 핵심 인포메이션 카드">
+  <div class="tb-info-head">
+    <span class="tb-info-badge">AI #03 · 3초 요약 카드</span>
+    <span class="tb-info-sub">AI 4인방 드림팀 자동화 작업실 한눈에 보기</span>
+  </div>
+  <div class="tb-info-grid">
+    <div class="tb-info-cell">
+      <div class="tb-info-label">🎯 해결하는 문제</div>
+      <div class="tb-info-val">멀티 AI 돌리다 중간에 끊기거나 포맷 깨져 처음부터 다시 하는 문제</div>
+    </div>
+    <div class="tb-info-cell">
+      <div class="tb-info-label">⏱️ 핵심 구조</div>
+      <div class="tb-info-val">기획·제작·검수·배포 4역할 분리 + XML 발주서 + 장애 복구</div>
+    </div>
+    <div class="tb-info-cell">
+      <div class="tb-info-label">🛠️ 필요한 도구</div>
+      <div class="tb-info-val">구글 드라이브 3폴더 + 사용 중인 Claude/ChatGPT (0원 시작 가능)</div>
+    </div>
+    <div class="tb-info-cell">
+      <div class="tb-info-label">🔥 맨 아래 히든 킥</div>
+      <div class="tb-info-val">추가 결제 0원으로 4인방 릴레이 + G1/G2 검수 돌리는 원샷 프롬프트</div>
+    </div>
+  </div>
+  <div class="tb-info-steps">
+    <div class="tb-info-step"><b>STEP 1 · 3폴더 세팅</b>발주함·체크포인트·납품함 폴더로 중단 복구</div>
+    <div class="tb-info-step"><b>STEP 2 · XML 인수인계</b>역할 간 표준 발주서 + G1/G2 품질 게이트</div>
+    <div class="tb-info-step"><b>STEP 3 · 0원 릴레이</b>히든 킥으로 단일 채팅창에서 4인방 즉시 가동</div>
+  </div>
+</section>
+
+## 1. 단순 7줄 줄글 지시 vs 실무형 오케스트레이션 설계 비교
+
+멀티 에이전트 파이프라인의 성패는 “캐릭터가 귀엽게 움직이느냐”가 아니라, **중간 단계에서 오류가 났을 때 스스로 멈추고 복구할 수 있는가**에 달려 있습니다.
+
+<!-- raw-html -->
 <section style="margin:22px 0 26px;padding:20px;background:#F8FAFC;border:1.5px solid #99F6E4;border-radius:16px;">
   <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
     <span style="display:inline-block;padding:4px 10px;border-radius:999px;background:#0F172A;color:#99F6E4;font-size:11.5px;font-weight:800;letter-spacing:.04em;">AI #03 · BEFORE / AFTER</span>
@@ -212,19 +245,24 @@
   </div>
 </section>
 <hr>
-<h2 id="sec-2">2. 4인방 릴레이 아키텍처 &amp; 실무에서 꼭 막아야 할 4대 함정</h2>
+<h2 id="sec-1">2. 4인방 릴레이 아키텍처 &amp; 실무에서 꼭 막아야 할 4대 함정</h2>
 <p>드림팀 작업실의 본질은 특정 툴 이름이 아니라 <strong>‘1인 1역 직렬 릴레이 + 공용 폴더 입출력 + 최종 게시 인간 승인(Human-in-the-Loop)’</strong> 구조입니다. 구글 드라이브에 <code>00_orders/</code>(발주서함)와 <code>02_ready_to_post/</code>(납품함) 두 폴더를 기준선으로 삼고, 4개 역할이 정확히 자기 산출물만 넘깁니다.</p>
 <div class="table-wrap"><table><thead><tr><th>순서</th><th>역할 (에이전트)</th><th>핵심 입력 → 출력 산출물</th><th>절대 넘어선 안 되는 경계선</th></tr></thead><tbody><tr><td><strong>1단계</strong></td><td><strong>리서치 담당</strong> <em>(GPT / 웹 검색)</em></td><td>주제 1줄 → 팩트 5개·출처 URL·반전 훅 3종 (<code>research.xml</code>)</td><td>대본 작성·과장된 수치 창작 금지</td></tr><tr><td><strong>2단계</strong></td><td><strong>대본·화면 빌드</strong> <em>(Claude)</em></td><td><code>research.xml</code> → 59초 이내 대본·컷 지시·9:16 썸네일 기획 (<code>script.xml</code>)</td><td>출처 없는 팩트 추가·60초 초과 금지</td></tr><tr><td><strong>3단계</strong></td><td><strong>자막·채널 세팅</strong> <em>(자막·미디어 툴)</em></td><td><code>script.xml</code> → 자막(SRT)·나레이션·캡션·스레드 초안</td><td>본명·개인정보 노출·임의 게시 금지</td></tr><tr><td><strong>4단계</strong></td><td><strong>지휘관 최종 검수</strong> <em>(오케스트레이터)</em></td><td>G1(초안) + G2(최종본) 정량 채점 → <code>02_ready_to_post/</code> 납품</td><td><strong>외부 SNS 게시·결제는 반드시 사람 최종 승인</strong></td></tr></tbody></table></div>
 <h3>실전에서 가장 많이 터지는 4대 장애 함정 &amp; 해결 원리</h3>
 <ol><li><strong>폴링·무한 재시도 비용 폭주</strong>: 대시보드에서 3초마다 LLM을 직접 호출해 상태를 물어보면, 10분만 돌아도 호출이 200번 쌓입니다. <strong>상태 조회(3초 폴링)는 반드시 로컬 JSON 상태 파일(<code>status.json</code>)만 읽도록 분리</strong>하고, LLM 호출은 단계 전환 시점에만 1회 실행해야 합니다.</li><li><strong>G1/G2 ‘형식적 자동 통과’ 함정</strong>: “수동 대기 없이 자동 완료해 줘”라고만 쓰면 지휘관 AI가 검수 없이 바로 완료 도장을 찍어 버립니다. G1(대본 59초 이하·금지어 0개·출처 일치)과 G2(썸네일 1080×1920 규격·자막 싱크·개인정보 0건)에 <strong>통과/반려 점수 기준과 최대 2회 자동 수정 루프</strong>를 박아 넣어야 진짜 자동 품질 관리가 작동합니다.</li><li><strong>중간 단계 실패 시 전량 증발</strong>: 3단계 자막 생성에서 API 타임아웃이 났을 때 1~2단계 결과물을 폴더에 저장해 두지 않으면 처음부터 다시 돌려야 합니다. 각 단계가 끝날 때마다 <code>01_work/&lt;작업ID&gt;/step1.xml</code>, <code>step2.xml</code> 체크포인트를 남기고 실패 시 해당 단계만 재개(<code>RESUME</code>)하도록 설계합니다.</li><li><strong>외부 자동 게시 계정 리스크</strong>: 릴스·스레드 자동 게시까지 완전 무인으로 묶어두면 오탈자·저작권 오류 영상이 그대로 올라가거나 플랫폼 자동화 제재를 받을 수 있습니다. <strong>납품함(<code>02_ready_to_post/</code>)까지만 자동화하고, 최종 업로드 클릭은 100% 사람이 확인</strong>하는 선을 반드시 지켜야 안전합니다.</li></ol>
 <blockquote class="callout">⚠️ <strong>심사·보안 주의사항</strong>: 에이전트 연동 시 구글 드라이브 전체 권한이 아니라 <strong>작업 전용 폴더(<code>00_orders</code>, <code>02_ready_to_post</code>) 범위만 명확히 지정</strong>하고, 대본·발주서 안에 실명·전화번호·계좌번호 등 민감 개인정보가 포함되면 G1 게이트에서 즉시 마스킹·중단되도록 규칙을 강제하세요.</blockquote>
 <hr>
-<h2 id="sec-3">3. 바로 복사해 쓰는 4인방 드림팀 마스터 프롬프트 3종</h2>
+<h2 id="sec-2">3. 바로 복사해 쓰는 4인방 드림팀 마스터 프롬프트 3종</h2>
 <p>아래 박스에서 <strong>① 관제·장애 복구 마스터 지시서 ② XML 표준 발주서·G1/G2 품질 게이트 ③ 토큰 폭주 방지 가드레일</strong> 3종을 탭별로 복사해 오케스트레이터(피클 지휘관 또는 자체 멀티 에이전트 설정)에 그대로 적용하세요.</p>
 <section class="tb-prompt-box" id="tbPromptBox03" aria-label="AI #03 4인방 드림팀 작업실 마스터 프롬프트 3종">
   <div class="tb-prompt-head">
     <div class="tb-prompt-title">⚡ AI #03 드림팀 작업실 업그레이드 마스터 프롬프트 3종</div>
     <span style="font-size:12px;font-weight:800;color:#0F766E;background:#F0FDFA;border:1px solid #99F6E4;padding:4px 10px;border-radius:999px;">탭 선택 후 원클릭 복사</span>
+  </div>
+  <div class="tb-prompt-meta">
+    <div class="tb-prompt-meta-item"><span>🎯 언제 쓰나</span><strong>리서치→초안→검수→발행 멀티 AI 파이프라인 설계할 때</strong></div>
+    <div class="tb-prompt-meta-item"><span>⌨️ 넣을 입력값</span><strong>[주제·채널·목표 산출물] 3줄만 채워 관제 AI에 입력</strong></div>
+    <div class="tb-prompt-meta-item"><span>✨ 나오는 결과물</span><strong>중단 복구(Resume)·XML 발주서·토큰 폭주 방지 완성 설계도</strong></div>
   </div>
   <div class="tb-prompt-warn">
     <strong>⚠️ 적용 전 필수 확인:</strong> 구글 드라이브에 <code>00_orders</code>(발주서함), <code>01_work</code>(체크포인트), <code>02_ready_to_post</code>(납품함) 3개 폴더를 먼저 만들어 두면 장애 복구(Resume) 기능이 100% 정상 작동합니다.
@@ -330,7 +368,7 @@
 })();
 </script>
 <hr>
-<h2 id="sec-4">4. 🔥 공짜로 풀기 아까운 오늘의 히든 킥 — 유료 툴 0원 대체 오케스트레이션 프롬프트</h2>
+<h2 id="sec-3">4. 🔥 공짜로 풀기 아까운 오늘의 히든 킥 — 유료 툴 0원 대체 오케스트레이션 프롬프트</h2>
 <p>“드림팀 구조는 너무 좋은데, 별도 유료 에이전트 플랫폼이나 자막 SaaS를 또 결제하기는 부담스럽다”는 분이 대부분입니다. 사실 4인방 릴레이의 핵심은 <strong>역할 분리와 G1/G2 품질 게이트</strong>이지 비싼 구독료가 아닙니다.</p>
 <p>아래 <strong>0원 대체 오케스트레이션 마스터 프롬프트</strong>를 <strong>이미 쓰고 계신 클로드(Projects) 또는 ChatGPT</strong>에 붙여넣으면, 추가 구독료 0원으로 <strong>1단계 리서치 → 2단계 대본·컷 → G1 자동 검수 → 3단계 자막·스레드·썸네일 기획 → G2 최종 납품 패키지</strong>를 단 한 번의 실행으로 릴레이 완주해 줍니다.</p>
 <section style="margin:24px 0 28px;padding:22px 20px;background:linear-gradient(135deg,#0F172A 0%,#134E4A 100%);border:1.5px solid #14B8A6;border-radius:16px;color:#F8FAFC;box-shadow:0 12px 30px rgba(15,23,42,0.16);">
@@ -340,6 +378,11 @@
   </div>
   <h3 style="margin:0 0 8px;font-size:18px;font-weight:900;color:#FFFFFF;line-height:1.35;">유료 플랫폼 없이 돌리는 ‘0원 4역할 릴레이 오케스트레이션’ 프롬프트</h3>
   <p style="margin:0 0 14px;font-size:13.5px;color:#CCFBF1;line-height:1.55;">클로드(또는 ChatGPT) 새 채팅창에 아래 프롬프트를 통째로 넣고 맨 아래 <code>[주제]</code> 한 줄만 적으세요. AI가 내부적으로 <strong>4명의 전문가 + G1/G2 검수관</strong> 페르소나를 순차 교대하며 최종 납품 패키지 4종을 한 번에 뽑아줍니다.</p>
+  <div class="tb-prompt-meta is-dark">
+    <div class="tb-prompt-meta-item"><span>🎯 언제 쓰나</span><strong>유료 자동화 툴 없이 지금 쓰는 AI로 4인방 팀을 굴릴 때</strong></div>
+    <div class="tb-prompt-meta-item"><span>⌨️ 넣을 입력값</span><strong>오늘 만들 콘텐츠 주제 1줄 + 타깃 독자 정보</strong></div>
+    <div class="tb-prompt-meta-item"><span>✨ 나오는 결과물</span><strong>4역할 순차 실행 + 자체 G1/G2 반려 수정 거친 최종 완성본</strong></div>
+  </div>
   <pre id="tbKickCode03" style="margin:0 0 14px;padding:15px;background:rgba(15,23,42,0.85);border:1px solid rgba(153,246,228,0.28);border-radius:12px;color:#E2E8F0;font-family:Consolas,'Pretendard Variable',monospace;font-size:13px;line-height:1.65;white-space:pre-wrap;word-break:keep-all;max-height:300px;overflow-y:auto;">&lt;orchestrator_mode&gt;
 너는 지금부터 4명의 전문 에이전트와 최종 검수관 역할을 엄격히 분리해 순차 실행하는 '0원 드림팀 오케스트레이터'다.
 각 단계는 직전 단계의 XML 산출물만 입력으로 받으며, 검수 게이트(G1/G2)에서 결함이 나오면 스스로 수정한 최종본만 다음 단계로 넘긴다.
@@ -395,7 +438,7 @@
 <ul><li>자동화 툴을 연결할 때도 <strong>구글 드라이브 전용 3개 폴더(<code>00_orders</code>·<code>01_work</code>·<code>02_ready_to_post</code>)</strong> 외에는 권한을 열지 마세요.</li><li>3초 폴링 상태창이 LLM을 재호출하지 않고 <code>status.json</code>만 읽는지 확인해야 API 요금 폭탄을 막을 수 있습니다.</li><li>뽑힌 완성 대본을 실제 10분 만에 CapCut에서 조립하는 방법은 <a href="/ai/02/">AI #02 ChatGPT + CapCut 자동 편집 가이드</a>와 결합하면 완벽한 원스톱 파이프라인이 됩니다.</li></ul>
 <blockquote class="callout">👉 <strong>다음 편 예고 (<code>AI #04</code>)</strong>: 멀티 에이전트 안에 들어가는 개별 프롬프트 자체의 타율을 3배 끌어올리는 <strong>클로드 공식 해커톤 1등 프롬프트 3줄 공식(목표·Few-shot·자가검증 루프) (<a href="/ai/04/">AI #04 바로가기</a>)</strong>으로 이어집니다.</blockquote>
 <hr>
-<h2 id="sec-5">자주 묻는 질문 (FAQ)</h2>
+<h2 id="sec-4">자주 묻는 질문 (FAQ)</h2>
 <div class="faq-list">
 <details class="faq-item"><summary class="faq-q"><span>Q1. 꼭 4개의 유료 AI 툴을 전부 구독해야 드림팀 작업실을 만들 수 있나요?</span><span class="faq-chevron" aria-hidden="true"></span></summary><div class="faq-a">
 <p>아닙니다. 처음부터 여러 유료 에이전트 플랫폼을 한꺼번에 결제하면 세팅 도중 지치거나 월 고정비만 커집니다. 먼저 4번 히든 킥의 <strong>0원 릴레이 프롬프트</strong>로 기존에 쓰던 클로드·ChatGPT에서 5~10편을 직접 돌려보며 내 채널에 맞는 G1/G2 검수 기준을 확정한 뒤, 주 5편 이상 대량 생산이 필요할 때 외부 자동화 툴을 단계적으로 붙이는 것이 가장 안전합니다.</p>
@@ -566,6 +609,20 @@
     var openBtn=e.target.closest('[data-open-search]');
     if(openBtn){openSearch(openBtn.getAttribute('data-search-query')||'');return;}
     if(e.target===modal||e.target.closest('[data-close-search]')){closeSearch();return;}
+    var promptCopyBtn=e.target.closest('.tb-prompt-copy, button[id^="tbKickCopy"]');
+    if(promptCopyBtn){
+      if(!promptCopyBtn.getAttribute('data-orig-label')){
+        promptCopyBtn.setAttribute('data-orig-label',promptCopyBtn.textContent);
+      }
+      var origLabel=promptCopyBtn.getAttribute('data-orig-label');
+      promptCopyBtn.classList.add('is-copied');
+      promptCopyBtn.textContent='✅ 복사 완료! 바로 붙여넣기 하세요';
+      if(promptCopyBtn._copyTimer)clearTimeout(promptCopyBtn._copyTimer);
+      promptCopyBtn._copyTimer=setTimeout(function(){
+        promptCopyBtn.classList.remove('is-copied');
+        promptCopyBtn.textContent=origLabel;
+      },2400);
+    }
     var copyBtn=e.target.closest('[data-copy-url]');
     if(copyBtn){
       var url=copyBtn.getAttribute('data-copy-url');

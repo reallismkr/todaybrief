@@ -165,13 +165,46 @@
             </div>
             <figure class="article-hero"><img src="/images/chatgpt-capcut-10min-auto-video-editing-skill-guide.jpg" alt="딥 틸과 민트 빛 타임라인 클립이 자동으로 정렬되는 AI 영상 편집 워크플로우 3D 에디토리얼 일러스트" width="1200" height="675" fetchpriority="high" decoding="async"></figure>
             <div class="summary-box"><strong>핵심 요약</strong><p>숏폼 편집이 매번 2~3시간씩 걸리는 이유는 컷을 자르는 손이 느려서가 아니라, 자르면서 동시에 &#x27;어디서 줌인할지·무슨 자막을 띄울지&#x27;를 매번 새로 고민하기 때문입니다. ChatGPT로 잘 터진 레퍼런스의 편집 DNA를 XML 스타일 시트로 추출하고, 촬영본 대본을 초 단위 편집 지시서(EDL)로 자동 변환한 뒤, 이를 채널 전용 편집 스킬로 영구 저장해 CapCut 타임라인에 그대로 옮기면 1편 제작 시간을 10분대로 압축할 수 있습니다.</p></div>
-            <details class="toc-box" open><summary class="toc-summary"><span>목차 (5개 항목)</span><span style="font-size:12px;color:#64748b;">접기/펼치기</span></summary><ol class="toc-list"><li><a href="#sec-1">1. 감으로 자르는 수동 편집 vs XML DNA·EDL 스킬 자동화 비교</a></li><li><a href="#sec-2">2. 내 스타일을 영구 박제하는 3단계 편집 자동화 원리 &amp; 주의사항</a></li><li><a href="#sec-3">3. 바로 복사해 쓰는 ChatGPT + CapCut 최강 프롬프트 3종</a></li><li><a href="#sec-4">4. 🔥 공짜로 풀기 아까운 오늘의 히든 킥 — 바이럴 리텐션 닥터 프롬프트</a></li><li><a href="#sec-5">자주 묻는 질문 (FAQ)</a></li></ol></details>
+            <details class="toc-box" open><summary class="toc-summary"><span>목차 (4개 항목)</span><span style="font-size:12px;color:#64748b;">접기/펼치기</span></summary><ol class="toc-list"><li><a href="#sec-1">2. 내 스타일을 영구 박제하는 3단계 편집 자동화 원리 &amp; 주의사항</a></li><li><a href="#sec-2">3. 바로 복사해 쓰는 ChatGPT + CapCut 최강 프롬프트 3종</a></li><li><a href="#sec-3">4. 🔥 공짜로 풀기 아까운 오늘의 히든 킥 — 바이럴 리텐션 닥터 프롬프트</a></li><li><a href="#sec-4">자주 묻는 질문 (FAQ)</a></li></ol></details>
             <div class="article-body">
               <p>숏폼(릴스·쇼츠·틱톡) 1편을 올리려고 캡컷(CapCut)을 열었는데, 40초짜리 영상 하나 편집하는 데 2시간이 훌쩍 지나간 경험이 누구나 있습니다. 그런데 놀라운 사실은 그 2시간 중 실제 컷을 자르는 시간은 15분도 안 된다는 점입니다. 나머지 1시간 45분은 <strong>“여기서 줌인을 줄까 말까”, “자막 강조 색을 뭘로 하지”, “이 문장은 살릴까 버릴까”를 타임라인 앞에서 즉흥적으로 고민하느라 소모</strong>됩니다.</p>
 <p>이 글에서는 <strong>ChatGPT(또는 Claude)와 CapCut을 연결해 ‘내 채널만의 편집 문법’을 1회 추출·스킬로 영구 저장하고, 새 촬영본이 들어올 때마다 10분 안에 초 단위 편집 지시서(EDL)를 뽑아 바로 마감하는 3단계 실전 파이프라인</strong>을 정리했습니다. 맨 마지막에는 업로드 직전 30초 만에 3초 이탈 구간과 지루한 컷을 수술해 주는 <strong><code>바이럴 리텐션 닥터</code> 히든 킥 프롬프트</strong>까지 바로 복사해 쓰실 수 있습니다.</p>
 <hr>
-<h2 id="sec-1">1. 감으로 자르는 수동 편집 vs XML DNA·EDL 스킬 자동화 비교</h2>
-<p>단순히 “AI야, 영상 편집해 줘”라고 시키면 캡컷 자동 편집기처럼 천편일률적인 양산형 영상이 나옵니다. 내 채널의 리듬과 호흡을 살리면서 속도만 10배 올리려면 <strong>편집 의사결정(AI)과 타임라인 조립(CapCut)을 분리</strong>해야 합니다.</p>
+<section class="tb-info-card" aria-label="AI #02 3초 핵심 인포메이션 카드">
+  <div class="tb-info-head">
+    <span class="tb-info-badge">AI #02 · 3초 요약 카드</span>
+    <span class="tb-info-sub">ChatGPT × CapCut 10분 자동 편집 한눈에 보기</span>
+  </div>
+  <div class="tb-info-grid">
+    <div class="tb-info-cell">
+      <div class="tb-info-label">🎯 해결하는 문제</div>
+      <div class="tb-info-val">숏폼 1편 자막·컷 편집에 2~3시간씩 걸리는 반복 노가다</div>
+    </div>
+    <div class="tb-info-cell">
+      <div class="tb-info-label">⏱️ 단축 효과</div>
+      <div class="tb-info-val">편집 의사결정(AI) + 조립(CapCut) 분리 → 10분 컷 완성</div>
+    </div>
+    <div class="tb-info-cell">
+      <div class="tb-info-label">🛠️ 필요한 도구</div>
+      <div class="tb-info-val">ChatGPT + CapCut(무료/Pro) + 자막 파일(.srt)</div>
+    </div>
+    <div class="tb-info-cell">
+      <div class="tb-info-label">🔥 맨 아래 히든 킥</div>
+      <div class="tb-info-val">업로드 전 이탈 초(sec)를 찍어내는 바이럴 리텐션 닥터</div>
+    </div>
+  </div>
+  <div class="tb-info-steps">
+    <div class="tb-info-step"><b>STEP 1 · 스타일 저장</b>내 잘 터진 영상 자막으로 XML 편집 DNA 추출</div>
+    <div class="tb-info-step"><b>STEP 2 · 초 단위 지시</b>새 영상 SRT 넣으면 컷·자막·효과 EDL 자동 생성</div>
+    <div class="tb-info-step"><b>STEP 3 · 30초 수술</b>히든 킥으로 이탈 구간 컷·대사 최종 교정</div>
+  </div>
+</section>
+
+## 1. 감으로 자르는 수동 편집 vs XML DNA·EDL 스킬 자동화 비교
+
+단순히 “AI야, 영상 편집해 줘”라고 시키면 캡컷 자동 편집기처럼 천편일률적인 양산형 영상이 나옵니다. 내 채널의 리듬과 호흡을 살리면서 속도만 10배 올리려면 **편집 의사결정(AI)과 타임라인 조립(CapCut)을 분리**해야 합니다.
+
+<!-- raw-html -->
 <section style="margin:22px 0 26px;padding:20px;background:#F8FAFC;border:1.5px solid #99F6E4;border-radius:16px;">
   <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
     <span style="display:inline-block;padding:4px 10px;border-radius:999px;background:#0F172A;color:#99F6E4;font-size:11.5px;font-weight:800;letter-spacing:.04em;">AI #02 · BEFORE / AFTER</span>
@@ -212,7 +245,7 @@
   </div>
 </section>
 <hr>
-<h2 id="sec-2">2. 내 스타일을 영구 박제하는 3단계 편집 자동화 원리 &amp; 주의사항</h2>
+<h2 id="sec-1">2. 내 스타일을 영구 박제하는 3단계 편집 자동화 원리 &amp; 주의사항</h2>
 <p>핵심은 ChatGPT가 영상 파일을 직접 렌더링하게 만드는 것이 아니라, <strong>편집 감독의 설계도(XML 스타일 시트 + 초 단위 EDL)</strong>를 AI가 100% 고정 포맷으로 뽑고, CapCut에서는 프리셋·텍스트 기반 편집으로 10분 만에 조립하는 구조입니다.</p>
 <h3>1단계: 잘 터진 영상 1편의 ‘편집 DNA’를 XML 스타일 시트로 역설계</h3>
 <p>내 채널에서 가장 반응이 좋았던 영상 또는 벤치마킹할 바이럴 영상 1편의 <strong>자막(SRT) + 장면 전환 메모</strong>를 ChatGPT에 넣고, 그 영상의 편집 문법을 <strong>XML 스타일 시트</strong>로 추출합니다.</p>
@@ -226,12 +259,17 @@
 <p>매번 스타일 시트를 복붙하는 번거로움을 없애려면, 1단계에서 완성한 XML 스타일 시트와 2단계 EDL 출력 규칙을 <strong>ChatGPT 커스텀 GPT(또는 프로젝트 지침)</strong>에 저장해 두세요. 한 번 저장해 두면 다음 촬영부터는 <code>.srt</code> 파일만 던지고 <strong>“스킬 실행”</strong> 네 글자만 치면 30초 만에 편집 지시서가 쏟아집니다.</p>
 <blockquote class="callout">⚠️ <strong>실무 함정 (음성-영상 싱크 붕괴 주의)</strong>: ChatGPT에게 “문장 순서를 마음대로 재배치해 줘”라고 허용하면, CapCut에서 오디오가 부자연스럽게 끊기는 경우가 많습니다. <strong>첫 3초 훅(가장 센 문장 1개만 맨 앞으로 끌어올리기) 외에는 원본 발화 순서를 유지하고 ‘무음·반복어 삭제’ 중심으로 EDL을 짜도록 금지 조건</strong>을 걸어야 자연스러운 호흡이 살아납니다.</blockquote>
 <hr>
-<h2 id="sec-3">3. 바로 복사해 쓰는 ChatGPT + CapCut 최강 프롬프트 3종</h2>
+<h2 id="sec-2">3. 바로 복사해 쓰는 ChatGPT + CapCut 최강 프롬프트 3종</h2>
 <p>아래 <code>.tb-prompt-box</code>에서 <strong>1단계 → 2단계 → 3단계 탭</strong>을 순서대로 복사해 쓰세요. 3개 탭이 하나의 파이프라인으로 완벽히 맞물리도록 설계했습니다.</p>
 <section class="tb-prompt-box" id="tbPromptBox02" aria-label="AI #02 ChatGPT + CapCut 자동 편집 프롬프트 3종">
   <div class="tb-prompt-head">
     <div class="tb-prompt-title">⚡ AI #02 최강 편집 자동화 프롬프트 3종 조립·복사기</div>
     <span style="font-size:12px;font-weight:800;color:#0F766E;background:#F0FDFA;border:1px solid #99F6E4;padding:4px 10px;border-radius:999px;">단계별 탭 선택 후 원클릭 복사</span>
+  </div>
+  <div class="tb-prompt-meta">
+    <div class="tb-prompt-meta-item"><span>🎯 언제 쓰나</span><strong>촬영본 자막(.srt)을 뽑은 직후 컷·자막 설계할 때</strong></div>
+    <div class="tb-prompt-meta-item"><span>⌨️ 넣을 입력값</span><strong>1단계(레퍼런스 SRT) → 2단계(새 영상 SRT) 순서대로 첨부</strong></div>
+    <div class="tb-prompt-meta-item"><span>✨ 나오는 결과물</span><strong>초 단위(00:00.0) 컷 편집·강조 자막·효과음 작업 지시서</strong></div>
   </div>
   <div class="tb-prompt-warn">
     <strong>⚠️ 적용 전 10초 팁:</strong> CapCut Pro 사용자는 데스크톱 <strong>[내보내기(Export) → 자막 내보내기(Export captions) → SRT]</strong>로 자막을 추출하고, 무료 사용자는 <strong>YouTube 스튜디오(비공개 자동자막)·Clipchamp 등 무료 STT</strong>로 <code>.srt</code>를 뽑아 넣으면 2단계 프롬프트가 초 단위(00:00.0)까지 오차 없이 편집 지시서를 만들어 줍니다.
@@ -355,7 +393,7 @@
 })();
 </script>
 <hr>
-<h2 id="sec-4">4. 🔥 공짜로 풀기 아까운 오늘의 히든 킥 — <code>바이럴 리텐션 닥터</code> 프롬프트</h2>
+<h2 id="sec-3">4. 🔥 공짜로 풀기 아까운 오늘의 히든 킥 — <code>바이럴 리텐션 닥터</code> 프롬프트</h2>
 <p>편집을 10분 만에 끝냈더라도 <strong>업로드 버튼 누르기 직전 30초 검수</strong>를 건너뛰면 조회수가 300회에서 멈추는 일이 잦습니다. 아래 <strong><code>바이럴 리텐션 닥터</code></strong> 프롬프트에 완성된 편집본의 최종 자막(SRT)을 넣으면, 알고리즘 관점에서 <strong>3초 이탈 위험도·중반 지루한 구간·CTA 전환율</strong>을 100점 만점으로 냉혹하게 채점하고, 점수가 낮은 딱 2~3개 구간만 즉시 수술할 수 있는 수정안을 뽑아줍니다.</p>
 <section style="margin:24px 0 28px;padding:22px 20px;background:linear-gradient(135deg,#0F172A 0%,#134E4A 100%);border:1.5px solid #14B8A6;border-radius:16px;color:#F8FAFC;box-shadow:0 12px 30px rgba(15,23,42,0.16);">
   <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
@@ -364,6 +402,11 @@
   </div>
   <h3 style="margin:0 0 8px;font-size:18px;font-weight:900;color:#FFFFFF;line-height:1.35;">업로드 전 30초 릴스 수술 ‘바이럴 리텐션 닥터’ 프롬프트</h3>
   <p style="margin:0 0 14px;font-size:13.5px;color:#CCFBF1;line-height:1.55;">CapCut에서 내보내기 직전 최종 자막(SRT)을 아래 프롬프트에 넣으세요. 칭찬은 0%, <strong>시청자가 엄지손가락을 올려버릴 정확한 초(sec)</strong>와 <strong>그 구간을 살리는 대체 문장·컷 지시</strong>만 수술 처방전으로 출력합니다.</p>
+  <div class="tb-prompt-meta is-dark">
+    <div class="tb-prompt-meta-item"><span>🎯 언제 쓰나</span><strong>CapCut 내보내기 직전, 조회수 이탈 구간을 잡을 때</strong></div>
+    <div class="tb-prompt-meta-item"><span>⌨️ 넣을 입력값</span><strong>편집 끝난 최종 자막(.srt) 전문 그대로 붙여넣기</strong></div>
+    <div class="tb-prompt-meta-item"><span>✨ 나오는 결과물</span><strong>시청자 이탈 초(sec) 진단 + 살리는 대체 문장·컷 처방전</strong></div>
+  </div>
   <pre id="tbKickCode02" style="margin:0 0 14px;padding:15px;background:rgba(15,23,42,0.85);border:1px solid rgba(153,246,228,0.28);border-radius:12px;color:#E2E8F0;font-family:Consolas,'Pretendard Variable',monospace;font-size:13px;line-height:1.65;white-space:pre-wrap;word-break:keep-all;max-height:300px;overflow-y:auto;">&lt;role&gt;
 너는 1,000만 조회수 이상 숏폼 100편을 해부한 냉혹한 '바이럴 리텐션 닥터'다.
 의례적인 칭찬("잘 만드셨네요")은 절대 금지하며, 오직 시청자 이탈을 막고 완주율과 저장률을 높이는 수술 처방전만 출력한다.
@@ -416,7 +459,7 @@
 <ul><li>1단계 XML 스타일 시트에 <strong>특정 영상의 주제·고유명사</strong>가 섞여 있지 않은지 확인하세요.</li><li>CapCut에서 자주 쓰는 <strong>자막 스타일 1종 + 줌 키프레임 + 효과음 3종</strong>을 미리 즐겨찾기해 두면 EDL 조립 속도가 2배 빨라집니다.</li><li>내보내기 직전 <code>바이럴 리텐션 닥터</code>에서 <strong>80점 미만</strong>이 나온 훅 구간만 수정해도 초반 3초 유지율이 확연히 달라집니다.</li></ul>
 <blockquote class="callout">👉 <strong>다음 편 예고 (<code>AI #03</code>)</strong>: 편집 1단계를 자동화했다면, 이제 <strong>리서치 → 대본·빌드 → 자막·세팅 → 최종 검수까지 AI 4인방 드림팀 작업실을 구축하고 유료 툴 없이 0원으로 돌리는 오케스트레이션 가이드(<a href="/ai/03/">AI #03 바로가기</a>)</strong>를 확인해 보세요. 클로드 기본 세팅이 아직이라면 <a href="/ai/01/">AI #01 클로드 4가지 필수 세팅</a>을 먼저 보고 오시면 효율이 2배입니다.</blockquote>
 <hr>
-<h2 id="sec-5">자주 묻는 질문 (FAQ)</h2>
+<h2 id="sec-4">자주 묻는 질문 (FAQ)</h2>
 <div class="faq-list">
 <details class="faq-item"><summary class="faq-q"><span>Q1. CapCut 무료 버전에서도 이 EDL 파이프라인을 쓸 수 있나요?</span><span class="faq-chevron" aria-hidden="true"></span></summary><div class="faq-a">
 <p>네, 핵심 조립은 무료 버전에서도 충분히 가능합니다. 다만 CapCut 내 <strong>자동 캡션 생성 및 직접 <code>.srt</code> 내보내기</strong>는 현재 CapCut Pro 유료 기능이므로, 무료 사용자는 촬영본을 YouTube 스튜디오(비공개 업로드 자동 자막 <code>.srt</code> 다운로드)나 Microsoft Clipchamp·외부 무료 STT 툴에서 <code>.srt</code>만 먼저 추출해 ChatGPT에 넣으시면 됩니다. 이후 EDL 표를 보고 CapCut 타임라인에서 <code>Ctrl+B</code> 컷 분할·기본 키프레임 줌인·즐겨찾기 효과음을 적용하는 과정은 무료 기능만으로 10분 안에 끝낼 수 있습니다.</p>
@@ -587,6 +630,20 @@
     var openBtn=e.target.closest('[data-open-search]');
     if(openBtn){openSearch(openBtn.getAttribute('data-search-query')||'');return;}
     if(e.target===modal||e.target.closest('[data-close-search]')){closeSearch();return;}
+    var promptCopyBtn=e.target.closest('.tb-prompt-copy, button[id^="tbKickCopy"]');
+    if(promptCopyBtn){
+      if(!promptCopyBtn.getAttribute('data-orig-label')){
+        promptCopyBtn.setAttribute('data-orig-label',promptCopyBtn.textContent);
+      }
+      var origLabel=promptCopyBtn.getAttribute('data-orig-label');
+      promptCopyBtn.classList.add('is-copied');
+      promptCopyBtn.textContent='✅ 복사 완료! 바로 붙여넣기 하세요';
+      if(promptCopyBtn._copyTimer)clearTimeout(promptCopyBtn._copyTimer);
+      promptCopyBtn._copyTimer=setTimeout(function(){
+        promptCopyBtn.classList.remove('is-copied');
+        promptCopyBtn.textContent=origLabel;
+      },2400);
+    }
     var copyBtn=e.target.closest('[data-copy-url]');
     if(copyBtn){
       var url=copyBtn.getAttribute('data-copy-url');
