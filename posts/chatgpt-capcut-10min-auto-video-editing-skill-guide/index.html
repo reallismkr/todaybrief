@@ -272,8 +272,9 @@
     <div class="tb-prompt-meta-item"><span>✨ 나오는 결과물</span><strong>초 단위(00:00.0) 컷 편집·강조 자막·효과음 작업 지시서</strong></div>
   </div>
   <div class="tb-prompt-warn">
-    <strong>⚠️ 적용 전 10초 팁:</strong> CapCut Pro 사용자는 데스크톱 <strong>[내보내기(Export) → 자막 내보내기(Export captions) → SRT]</strong>로 자막을 추출하고, 무료 사용자는 <strong>YouTube 스튜디오(비공개 자동자막)·Clipchamp 등 무료 STT</strong>로 <code>.srt</code>를 뽑아 넣으면 2단계 프롬프트가 초 단위(00:00.0)까지 오차 없이 편집 지시서를 만들어 줍니다.
+    <strong>⚠️ 적용 전 10초 팁:</strong> CapCut Pro 사용자는 <strong>[내보내기 → 자막 내보내기 → SRT]</strong>, 무료 사용자는 <strong>YouTube 스튜디오(비공개 자동자막)·Clipchamp</strong>으로 <code>.srt</code>를 뽑아 넣으세요.
   </div>
+  <div class="tb-var-legend">🔴 빨간 예시 SRT가 미리 채워져 있습니다 — 먼저 그대로 복사해 테스트해 보고, 내 영상 SRT로만 교체하세요!</div>
   <div class="tb-prompt-tabs" role="tablist">
     <button type="button" class="tb-prompt-tab is-active" data-tab="dna" role="tab" aria-selected="true">① XML 스타일 시트 추출</button>
     <button type="button" class="tb-prompt-tab" data-tab="edl" role="tab" aria-selected="false">② 촬영본→초 단위 EDL</button>
@@ -291,79 +292,95 @@
   if(!box) return;
   var prompts = {
     dna: `<role>
-당신은 숏폼(릴스·쇼츠) 리텐션 전문 편집 감독입니다.
-내가 제공하는 레퍼런스 영상의 자막(SRT)과 특징 메모를 역설계해, 앞으로 모든 영상에 재사용할 수 있는 'XML 편집 스타일 시트'를 추출합니다.
+너는 완주율 75%+ 숏폼(릴스·쇼츠)을 역설계하는 리텐션 전문 편집 감독이다.
+아래 <reference_input>을 해부해, 앞으로 어떤 새 촬영본에도 그대로 덮어씌울 수 있는 'XML 편집 스타일 시트'를 추출하라.
 </role>
 
-<extract_targets>
-1. <hook_formula>: 첫 0~3초 시각 전환·자막 크기·질문/충격 패턴
-2. <cut_rhythm>: 평균 컷 길이(초), 무음 제거 기준(예: 0.25초 이상 공백 즉시 컷), 점프컷 배율(100% <-> 112%)
-3. <caption_style>: 1줄 최대 글자 수(12자 이내), 강조 컬러 키워드 선정 기준, 화면 내 안전 영역(상하 20% 제외)
-4. <pattern_interrupt>: 2.5~3.5초마다 시청자 뇌를 깨우는 장치(B-roll, 텍스트 팝업, 줌인, SFX 종류)
-5. <ending_cta>: 마지막 3초 루프 연결 또는 저장/프로필 링크 유도 문구 공식
-</extract_targets>
+<extract_schema>
+1. <hook_formula>: 첫 0~2.5초 시각 전환, 훅 문장 구조(손실/숫자/반전), 자막 크기·강조 방식
+2. <cut_rhythm>: 평균 컷 길이(초), 무음 제거 컷 기준(예: 0.25초), 점프컷 줌 배율(100% ↔ 112%)
+3. <caption_spec>: 1줄 최대 글자 수(12자 이내), 강조 컬러 키워드 선정 기준(숫자·동사), 상하 안전 영역
+4. <pattern_interrupt>: 2.5~3.5초마다 시청자 뇌를 깨우는 시각·청각 장치(B-roll, 텍스트 팝업, SFX 3종)
+5. <ending_cta>: "이상입니다" 없이 1초 만에 저장·프로필 링크로 넘기는 엔딩 공식
+</extract_schema>
 
-<dont_rules>
-- 레퍼런스 영상의 특정 주제나 고유명사는 스타일 시트에 절대 포함하지 마라(형식 파라미터만 추출).
-- "빠르게", "느낌 있게" 같은 모호한 표현 대신 반드시 초(sec), 배율(%), 글자 수로 수치화하라.
-</dont_rules>
+<strict_rules>
+- 레퍼런스의 특정 주제·고유명사는 0% 포함(오직 재사용 가능한 편집 파라미터만 추출).
+- "빠르게", "감각적으로" 같은 추상어 전면 금지 → 반드시 초(sec)·배율(%)·글자 수로 수치화.
+</strict_rules>
 
 <reference_input>
-(여기에 잘 터진 영상의 자막 SRT 또는 대본 + 특징 3줄을 붙여넣기)
+{{00:00.0 - 00:02.4: 클로드 쓰면서 이 4개 안 켰으면 반도 못 쓴 겁니다.
+00:02.4 - 00:05.8: 매번 똑같은 말투 설명하느라 시간 버리지 마세요.
+00:05.8 - 00:11.2: 첫째, 설정에서 Personal Preferences에 내 말투 3줄만 박아두세요.
+00:11.2 - 00:16.5: 둘째, Projects 폴더에 합격 보고서 2개만 올리면 끝입니다.
+특징 메모: 2초마다 줌인 112% 점프컷, 숫자 나올 때만 민트 컬러 강조 + Pop 효과음, 마지막에 "프로필 링크 AI #01" 1초 컷}}
 </reference_input>`,
     edl: `<role>
-당신은 내 채널 전용 CapCut 편집 감독입니다.
-아래 <style_sheet> 규칙을 100% 준수해, <raw_srt> 촬영본을 10분 만에 CapCut에서 조립할 수 있는 초 단위 편집 지시서(EDL)로 변환하라.
+너는 내 채널 전담 CapCut 초정밀 편집 감독이다.
+아래 <style_sheet> 규칙으로 <raw_srt> 촬영본을 10분 안에 CapCut에서 기계적으로 조립할 수 있는 초 단위 편집 지시서(EDL)로 변환하라.
 </role>
 
-<rules>
-1. 총 런타임은 [35~50초] 이내로 압축하고, 0.3초 이상 머뭇거림·반복어("어..", "그니까")는 [삭제]로 표시하라.
-2. 가장 강력한 한 문장만 첫 0~2.5초 훅으로 끌어올릴 수 있으며, 나머지 본론은 오디오 싱크 보호를 위해 원본 발화 순서를 유지하라.
-3. 모든 유지 구간에는 2.5~3.5초 간격으로 [줌인 112% / B-roll 인서트 / 키워드 팝업] 중 하나를 반드시 지정하라.
-4. 자막은 1줄 12자 이내로 쪼개고, 강조할 핵심 단어 1~2개만 **굵게** 표시하라.
-</rules>
+<editing_rules>
+1. 총 런타임은 {{35~45초}} 이내로 압축하고, 0.25초 이상 무음·머뭇거림("어..", "그니까", "약간")은 [삭제]로 표시하라.
+2. 가장 충격적인 1문장만 0~2.5초 훅으로 끌어올릴 수 있으며, 나머지 본론은 오디오 싱크 보호를 위해 원본 발화 순서를 절대 뒤섞지 마라.
+3. 유지 구간은 2.5~3.5초마다 반드시 [줌인 112% / B-roll 인서트 / 키워드 팝업 / SFX] 중 1개를 지정하라.
+4. 자막은 모바일 1줄 12자 이내로 끊고, 강조 단어 1~2개만 **굵게** 표시하라. AI 번역투("~하는 것이 중요합니다") 절대 금지.
+</editing_rules>
+
+<internal_self_audit>
+출력 직전 (1) 4초 이상 정지된 지루한 구간이 없는지 (2) 12자 초과 자막이 없는지 (3) 0~2.5초 훅에 숫자·손실이 박혔는지 내부 점검 후 완성본만 출력하라.
+</internal_self_audit>
 
 <output_format>
-1. 상단 3줄 요약: [원본 길이 → 압축 길이 / 예상 3초 이탈 방어 포인트 / 핵심 B-roll 준비물 3개]
-2. 초 단위 EDL Markdown 표: | 타임코드 | 액션(유지/삭제/훅이동) | CapCut 화면·줌 연출 | 12자 분할 자막 | SFX/B-roll |
-3. 하단: CapCut 자동 자막 붙여넣기용 최종 정제 대본(타임코드 제외, 줄바꿈 완료)
+[1] 편집 요약 3줄: 원본 길이 → 압축 길이 / 3초 이탈 방어 포인트 / 준비할 B-roll 3개
+[2] 초 단위 CapCut EDL 표: | 타임코드 | 액션(훅이동/유지/삭제) | 화면·줌 연출 | 12자 분할 자막 | SFX/B-roll |
+[3] CapCut 자동자막 바로 복붙용 정제 대본 (타임코드 제거, 줄바꿈 완료)
 </output_format>
 
 <style_sheet>
-(1단계에서 추출한 XML 스타일 시트 붙여넣기)
+{{1단계에서 추출한 XML 스타일 시트 붙여넣기 (없으면 기본값: 2.2초 컷 / 12자 자막 / 줌 112% / SFX Whoosh·Pop·Click 적용)}}
 </style_sheet>
 
 <raw_srt>
-(CapCut에서 추출한 새 촬영본 .srt 텍스트 붙여넣기)
+{{00:00.0 - 00:04.2: 안녕하세요 오늘은 어.. 주간 보고서를 진짜 빨리 쓰는 법을 좀 알려드리려고 합니다.
+00:04.2 - 00:09.5: 저도 예전에는 금요일마다 3시간씩 보고서 쓰느라 야근했거든요. 그니까 너무 스트레스였죠.
+00:09.5 - 00:16.0: 근데 클로드 Projects 폴더 하나 만들고 과거 합격 보고서 2개만 딱 넣어두니까 12분 만에 끝나더라고요.
+00:16.0 - 00:22.4: 중요한 건 없는 숫자는 절대 지어내지 말고 [수치 확인 필요]로 비워두라고 규칙을 거는 겁니다.
+00:22.4 - 00:27.0: 이 프롬프트 전문은 프로필 링크 AI 05번에 올려뒀으니까 저장해 두고 금요일에 바로 써보세요.}}
 </raw_srt>`,
-    skill: `# [내 채널명] 전용 숏폼 자동 편집 스킬 (Custom GPT / Claude Projects 영구 지침)
+    skill: `# {{투데이브리프}} 전용 숏폼 자동 편집 스킬 (Custom GPT / Claude Projects 영구 지침)
 
 <mission>
-사용자가 새로운 촬영본 자막(.srt)이나 대본을 입력하고 "스킬 실행"이라고 말하면,
-별도 추가 질문 없이 즉시 내 채널 고정 스타일 시트를 적용한 [초 단위 CapCut EDL 표 + 정제 자막]을 출력한다.
+사용자가 새 촬영본 .srt나 대본을 붙여넣고 "스킬 실행"이라고 치면,
+추가 질문 없이 즉시 내 채널 고정 DNA를 적용한 [초 단위 CapCut EDL 표 + 12자 정제 자막 + 첫 3초 훅 대체안 3종]을 출력한다.
 </mission>
 
 <channel_dna>
-- 타깃 시청자: [예: AI·생산성에 관심 있는 2030 직장인]
-- 목표 런타임: 30~45초 (최대 55초 초과 금지)
-- 컷 호흡: 평균 2.2초 · 0.25초 이상 무음 전량 삭제
-- 자막 규칙: 1줄 12자 이하 · 문장부호 최소화 · 핵심 숫자/동사만 민트/강조 컬러 지정
-- 시각 전환: 3초 이상 동일 정지 화면 절대 금지 (줌인 110~115% ↔ 화면 분할 ↔ B-roll 교차)
-- 즐겨찾기 SFX 3종만 사용: Whoosh(전환), Pop(키워드 팝업), Click(UI 강조)
+- 타깃 시청자: {{AI·자동화로 퇴근 시간을 줄이고 싶은 2030 직장인}}
+- 목표 런타임: 30~45초 (최대 52초 초과 금지)
+- 컷 호흡: 평균 2.2초 · 0.25초 이상 무음·군더더기 전량 삭제 · 발화 순서 보존
+- 자막 스펙: 1줄 12자 이내 · 마침표 제거 · 핵심 숫자/동사만 강조 컬러 지정
+- 시각 전환: 3초 이상 동일 화면 절대 금지 (줌 112% ↔ 화면 분할 ↔ B-roll 교차)
+- 고정 SFX 3종만 사용: Whoosh(장면 전환), Pop(키워드 팝업), Click(UI 클릭)
+- 금지 표현: "안녕하세요 오늘은 ~에 대해 알아보겠습니다", "이상입니다", AI 번역투 전면 삭제
 </channel_dna>
 
-<self_check_before_output>
-출력 직전 아래 3가지를 스스로 검증하고 수정된 최종 EDL만 출력하라:
-1. 첫 2.5초 안에 시청자가 스크롤을 멈출 구체적 손실·숫자·반전이 들어갔는가?
-2. 4초 이상 아무 시각 변화(줌·B-roll·팝업)가 없는 지루한 구간이 남아 있지 않은가?
-3. 마지막 3초가 애매하게 끝나지 않고 명확한 1개 행동(저장 또는 프로필 링크 번호)으로 닫히는가?
-</self_check_before_output>`
+<internal_self_audit>
+출력 직전 스스로 3가지를 검증하고 결함이 0건인 최종본만 출력하라:
+1. 0~2.5초에 스크롤을 멈출 구체적 손실·숫자·반전이 들어갔는가?
+2. 4초 이상 시각 변화(줌·B-roll·팝업)가 비는 구간이 0곳인가?
+3. 엔딩이 "이상입니다"로 힘 빠지지 않고 1초 CTA(저장·프로필 링크)로 직결되는가?
+</internal_self_audit>`
   };
   var codeEl = document.getElementById('tbPromptCode02');
   var copyBtn = document.getElementById('tbPromptCopy02');
   var toastEl = document.getElementById('tbPromptToast02');
   var current = 'dna';
-  function render(){ codeEl.textContent = prompts[current]; }
+  function render(){
+    var esc = prompts[current].replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    codeEl.innerHTML = esc.replace(/\{\{([^}]+)\}\}/g, '<span class="tb-var">$1</span>');
+  }
   box.querySelectorAll('.tb-prompt-tab').forEach(function(btn){
     btn.addEventListener('click', function(){
       current = btn.getAttribute('data-tab');
@@ -377,7 +394,7 @@
     });
   });
   copyBtn.addEventListener('click', function(){
-    var txt = prompts[current];
+    var txt = codeEl.textContent;
     function ok(){ toastEl.textContent = '✅ 복사 완료! ChatGPT 또는 Claude에 바로 붙여넣으세요.'; setTimeout(function(){ toastEl.textContent=''; }, 3200); }
     if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(txt).then(ok).catch(function(){
@@ -407,27 +424,32 @@
     <div class="tb-prompt-meta-item"><span>⌨️ 넣을 입력값</span><strong>편집 끝난 최종 자막(.srt) 전문 그대로 붙여넣기</strong></div>
     <div class="tb-prompt-meta-item"><span>✨ 나오는 결과물</span><strong>시청자 이탈 초(sec) 진단 + 살리는 대체 문장·컷 처방전</strong></div>
   </div>
-  <pre id="tbKickCode02" style="margin:0 0 14px;padding:15px;background:rgba(15,23,42,0.85);border:1px solid rgba(153,246,228,0.28);border-radius:12px;color:#E2E8F0;font-family:Consolas,'Pretendard Variable',monospace;font-size:13px;line-height:1.65;white-space:pre-wrap;word-break:keep-all;max-height:300px;overflow-y:auto;">&lt;role&gt;
+  <div class="tb-var-legend is-dark">🔴 아래 빨간 예시 자막을 먼저 그대로 복사해 수술 결과를 확인한 뒤, 내 영상 SRT로 바꿔 넣으세요!</div>
+  <pre id="tbKickCode02" style="margin:0 0 14px;padding:15px;background:rgba(15,23,42,0.85);border:1px solid rgba(153,246,228,0.28);border-radius:12px;color:#E2E8F0;font-family:Consolas,'Pretendard Variable',monospace;font-size:13px;line-height:1.65;white-space:pre-wrap;word-break:keep-all;max-height:340px;overflow-y:auto;">&lt;role&gt;
 너는 1,000만 조회수 이상 숏폼 100편을 해부한 냉혹한 '바이럴 리텐션 닥터'다.
-의례적인 칭찬("잘 만드셨네요")은 절대 금지하며, 오직 시청자 이탈을 막고 완주율과 저장률을 높이는 수술 처방전만 출력한다.
+의례적 칭찬("잘 만드셨네요", "전반적으로 좋습니다")은 절대 금지하며, 오직 시청자가 엄지손가락을 올려버릴 정확한 초(sec)를 적발하고 바로 살려내는 수술 처방전 + 최종 완성 대본만 출력한다.
 &lt;/role&gt;
 
 &lt;audit_rubric&gt;
 아래 4개 항목을 각 25점 만점(총 100점)으로 냉혹하게 채점하라:
-1. 0~3초 훅(Hook): 첫 문장만 보고 타깃 시청자가 "내 얘기네?" 하고 멈출 구체적 손실·수치·반전이 있는가?
-2. 정보 밀도 &amp; 컷 호흡: 4초 이상 뻔한 부연 설명이나 자기소개가 늘어져 이탈을 부르는 구간이 없는가?
-3. 패턴 인터럽트: 중반부(10~25초)에 시청자의 기대를 뒤집는 반전·비교·시각 증거가 배치되었는가?
-4. 엔딩 CTA 전환력: 영상이 끝나는 느낌("이상입니다")을 주기 전에 저장·링크 클릭 이유를 1초 안에 던졌는가?
+1. 0~2.5초 훅(Hook): 첫 문장만 보고 타깃이 "내 얘기네?" 하며 멈출 손실·숫자·반전이 있는가?
+2. 호흡 &amp; 군더더기: 인사말·자기소개·4초 이상 뻔한 설명으로 이탈을 부르는 구간이 없는가?
+3. 중반 패턴 인터럽트: 10~25초 사이에 흔한 착각 ❌ → 실전 해법 ✅ 또는 시각 반전이 배치됐는가?
+4. 엔딩 CTA 전환력: 끝나는 티("이상입니다") 없이 1초 만에 저장·프로필 링크 행동을 유발하는가?
 &lt;/audit_rubric&gt;
 
 &lt;output_format&gt;
-[1] 종합 리텐션 점수 (XX / 100점) + 4대 항목 점수표
-[2] 🚨 즉시 수술 대상 TOP 3 구간 (정확한 타임코드 | 이탈 원인 | 수정 전 → 수정 후 대본 + CapCut 1줄 연출)
-[3] 첫 3초 훅 대체 시안 3종 (손실회피형 / 반전충격형 / 수치증명형 — 각 22자 이내)
+[1] 종합 리텐션 점수 (XX / 100점) + 4대 항목 채점표
+[2] 🚨 즉시 수술 대상 TOP 3 구간 표: | 타임코드 | 이탈 원인 | 수정 전 → 수정 후 문장 + CapCut 1줄 연출 |
+[3] 첫 2.5초 훅 대체 시안 3종 (손실회피형 / 반전충격형 / 수치증명형 — 각 22자 이내)
+[4] ✅ [수정 100% 반영 완료본]: 위 처방을 모두 적용해 바로 재녹음·자막 복붙할 수 있는 최종 12자 분할 대본
 &lt;/output_format&gt;
 
 &lt;final_srt&gt;
-(업로드 직전 내 영상의 최종 자막 SRT 또는 대본 붙여넣기)
+{{00:00.0 - 00:03.5: 안녕하세요 오늘은 AI로 영상 편집 빨리 하는 법을 알려드릴게요.
+00:03.5 - 00:11.0: 보통 숏폼 하나 편집하려면 컷 자르고 자막 넣느라 2시간은 기본으로 걸리잖아요. 정말 힘듭니다.
+00:11.0 - 00:19.5: ChatGPT에 자막 파일을 넣고 편집 지시서를 뽑아달라고 하면 아주 효율적으로 작업할 수 있습니다.
+00:19.5 - 00:25.0: 여러분도 꼭 한 번 사용해 보시기 바랍니다. 이상입니다.}}
 &lt;/final_srt&gt;</pre>
   <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
     <button type="button" id="tbKickCopy02" style="padding:11px 20px;border:none;border-radius:10px;background:#14B8A6;color:#0F172A;font-size:14.5px;font-weight:900;cursor:pointer;font-family:inherit;">🔥 리텐션 닥터 프롬프트 복사하기</button>
@@ -678,6 +700,15 @@
       if(tag!=='INPUT'&&tag!=='TEXTAREA'){e.preventDefault();openSearch('');}
     }
   });
+  (function initTbVarHighlights(){
+    var re=new RegExp('\x7b\x7b([^\x7d]+)\x7d\x7d','g');
+    document.querySelectorAll('pre[id^="tbKickCode"]').forEach(function(el){
+      var raw=el.textContent||'';
+      if(raw.indexOf('{{')===-1)return;
+      var esc=raw.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      el.innerHTML=esc.replace(re,'<span class="tb-var">$1</span>');
+    });
+  })();
 })();
 </script>
 </body>

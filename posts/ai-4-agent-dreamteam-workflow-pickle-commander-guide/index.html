@@ -165,7 +165,7 @@
             </div>
             <figure class="article-hero"><img src="/images/ai-4-agent-dreamteam-workflow-pickle-commander-guide.jpg" alt="4개의 미니멀 3D 워크스테이션 노드가 민트 빛 데이터 파이프라인으로 연결된 AI 멀티 에이전트 작업실 일러스트" width="1200" height="675" fetchpriority="high" decoding="async"></figure>
             <div class="summary-box"><strong>핵심 요약</strong><p>하나의 채팅창에 리서치·대본·자막·검수를 한꺼번에 시키면 컨텍스트가 뒤엉켜 결과물 품질이 급락합니다. 역할을 4단계(리서치 → 대본·화면 빌드 → 자막·채널 세팅 → G1/G2 최종 검수·납품)로 쪼개고, 장애 복구 규칙·XML 표준 발주서·토큰 폭주 방지 가드레일을 결합하면 1인 크리에이터도 흔들림 없는 멀티 에이전트 제작 라인을 구축할 수 있습니다. 유료 연동 툴 없이 클로드 Projects와 ChatGPT만으로 똑같이 돌리는 0원 대체 마스터 프롬프트까지 함께 제공합니다.</p></div>
-            <details class="toc-box" open><summary class="toc-summary"><span>목차 (4개 항목)</span><span style="font-size:12px;color:#64748b;">접기/펼치기</span></summary><ol class="toc-list"><li><a href="#sec-1">2. 4인방 릴레이 아키텍처 &amp; 실무에서 꼭 막아야 할 4대 함정</a></li><li><a href="#sec-2">3. 바로 복사해 쓰는 4인방 드림팀 마스터 프롬프트 3종</a></li><li><a href="#sec-3">4. 🔥 공짜로 풀기 아까운 오늘의 히든 킥 — 유료 툴 0원 대체 오케스트레이션 프롬프트</a></li><li><a href="#sec-4">자주 묻는 질문 (FAQ)</a></li></ol></details>
+            <details class="toc-box" open><summary class="toc-summary"><span>목차 (4개 항목)</span><span style="font-size:12px;color:#64748b;">접기/펼치기</span></summary><ol class="toc-list"><li><a href="#sec-1">2. 4인방 릴레이 아키텍처 &amp; 실무에서 꼭 막아야 할 4대 함정</a></li><li><a href="#sec-2">3. 바로 복사해 쓰는 4인방 드림팀 실전 3단계 체인 프롬프트</a></li><li><a href="#sec-3">4. 🔥 공짜로 풀기 아까운 오늘의 히든 킥 — 유료 툴 0원 대체 오케스트레이션 프롬프트</a></li><li><a href="#sec-4">자주 묻는 질문 (FAQ)</a></li></ol></details>
             <div class="article-body">
               <p>최근 1인 크리에이터와 마케터 사이에서 <strong>“리서치·대본·자막·검수를 AI 4명에게 릴레이로 맡기는 드림팀 작업실”</strong>이 큰 화제를 모으고 있습니다. 대시보드 화면에서 4개의 AI 노드가 순서대로 불이 켜지며 릴스 영상과 썸네일, 스레드 초안까지 구글 드라이브에 자동으로 납품하는 구조는 분명 매력적입니다.</p>
 <p>하지만 시중에 떠도는 7줄짜리 단순 줄글 지시문만 그대로 복사해 실행하면 실전에서는 10번 중 7번이 중간에 멈춥니다. <strong>1단계 리서치 링크가 깨졌을 때 복구 규칙이 없고, 2단계 대본이 59초를 넘겨도 걸러내는 검수 게이트가 없으며, 3초 폴링·재시도가 무한 루프에 빠져 토큰과 API 비용이 폭주</strong>하기 때문입니다. 이 글에서는 4인방 릴레이 작업실의 핵심 구조를 <strong>장애 복구 · G1/G2 자동 품질 게이트 · XML 표준 발주서 · 토큰 폭주 방지 가드레일</strong>까지 10배 업그레이드해 정리하고, 마지막에 <strong>별도 유료 에이전트 플랫폼 가입 없이 클로드 + ChatGPT만으로 똑같이 돌리는 0원 대체 오케스트레이션 히든 킥</strong>까지 제공합니다.</p>
@@ -252,29 +252,34 @@
 <ol><li><strong>폴링·무한 재시도 비용 폭주</strong>: 대시보드에서 3초마다 LLM을 직접 호출해 상태를 물어보면, 10분만 돌아도 호출이 200번 쌓입니다. <strong>상태 조회(3초 폴링)는 반드시 로컬 JSON 상태 파일(<code>status.json</code>)만 읽도록 분리</strong>하고, LLM 호출은 단계 전환 시점에만 1회 실행해야 합니다.</li><li><strong>G1/G2 ‘형식적 자동 통과’ 함정</strong>: “수동 대기 없이 자동 완료해 줘”라고만 쓰면 지휘관 AI가 검수 없이 바로 완료 도장을 찍어 버립니다. G1(대본 59초 이하·금지어 0개·출처 일치)과 G2(썸네일 1080×1920 규격·자막 싱크·개인정보 0건)에 <strong>통과/반려 점수 기준과 최대 2회 자동 수정 루프</strong>를 박아 넣어야 진짜 자동 품질 관리가 작동합니다.</li><li><strong>중간 단계 실패 시 전량 증발</strong>: 3단계 자막 생성에서 API 타임아웃이 났을 때 1~2단계 결과물을 폴더에 저장해 두지 않으면 처음부터 다시 돌려야 합니다. 각 단계가 끝날 때마다 <code>01_work/&lt;작업ID&gt;/step1.xml</code>, <code>step2.xml</code> 체크포인트를 남기고 실패 시 해당 단계만 재개(<code>RESUME</code>)하도록 설계합니다.</li><li><strong>외부 자동 게시 계정 리스크</strong>: 릴스·스레드 자동 게시까지 완전 무인으로 묶어두면 오탈자·저작권 오류 영상이 그대로 올라가거나 플랫폼 자동화 제재를 받을 수 있습니다. <strong>납품함(<code>02_ready_to_post/</code>)까지만 자동화하고, 최종 업로드 클릭은 100% 사람이 확인</strong>하는 선을 반드시 지켜야 안전합니다.</li></ol>
 <blockquote class="callout">⚠️ <strong>심사·보안 주의사항</strong>: 에이전트 연동 시 구글 드라이브 전체 권한이 아니라 <strong>작업 전용 폴더(<code>00_orders</code>, <code>02_ready_to_post</code>) 범위만 명확히 지정</strong>하고, 대본·발주서 안에 실명·전화번호·계좌번호 등 민감 개인정보가 포함되면 G1 게이트에서 즉시 마스킹·중단되도록 규칙을 강제하세요.</blockquote>
 <hr>
-<h2 id="sec-2">3. 바로 복사해 쓰는 4인방 드림팀 마스터 프롬프트 3종</h2>
-<p>아래 박스에서 <strong>① 관제·장애 복구 마스터 지시서 ② XML 표준 발주서·G1/G2 품질 게이트 ③ 토큰 폭주 방지 가드레일</strong> 3종을 탭별로 복사해 오케스트레이터(피클 지휘관 또는 자체 멀티 에이전트 설정)에 그대로 적용하세요.</p>
-<section class="tb-prompt-box" id="tbPromptBox03" aria-label="AI #03 4인방 드림팀 작업실 마스터 프롬프트 3종">
+<h2 id="sec-2">3. 바로 복사해 쓰는 4인방 드림팀 실전 3단계 체인 프롬프트</h2>
+<p>개발 지식이나 유료 자동화 툴 없이도 지금 바로 쓰는 <strong>ChatGPT · Claude · Gemini 채팅창에서 100% 실제 작동하는 3단계 릴레이 프롬프트</strong>입니다. 아래 순서대로 <strong>복사 → 결과물을 다음 단계 맨 아래에 붙여넣기</strong>만 하면 리서치·대본·팩트체크·최종 수정본까지 완벽히 완성됩니다.</p>
+<section class="tb-prompt-box" id="tbPromptBox03" aria-label="AI #03 4인방 드림팀 실전 3단계 체인 프롬프트">
   <div class="tb-prompt-head">
-    <div class="tb-prompt-title">⚡ AI #03 드림팀 작업실 업그레이드 마스터 프롬프트 3종</div>
-    <span style="font-size:12px;font-weight:800;color:#0F766E;background:#F0FDFA;border:1px solid #99F6E4;padding:4px 10px;border-radius:999px;">탭 선택 후 원클릭 복사</span>
+    <div class="tb-prompt-title">⚡ AI #03 드림팀 3단계 체인 프롬프트 (채팅창 100% 즉시 작동)</div>
+    <span style="font-size:12px;font-weight:800;color:#0F766E;background:#F0FDFA;border:1px solid #99F6E4;padding:4px 10px;border-radius:999px;">STEP 1 → 2 → 3 순서대로 복붙</span>
   </div>
   <div class="tb-prompt-meta">
-    <div class="tb-prompt-meta-item"><span>🎯 언제 쓰나</span><strong>리서치→초안→검수→발행 멀티 AI 파이프라인 설계할 때</strong></div>
-    <div class="tb-prompt-meta-item"><span>⌨️ 넣을 입력값</span><strong>[주제·채널·목표 산출물] 3줄만 채워 관제 AI에 입력</strong></div>
-    <div class="tb-prompt-meta-item"><span>✨ 나오는 결과물</span><strong>중단 복구(Resume)·XML 발주서·토큰 폭주 방지 완성 설계도</strong></div>
+    <div class="tb-prompt-meta-item"><span>🎯 언제 쓰나</span><strong>AI 한 놈에게 다 시키지 않고 분업+교차검수로 퀄리티 3배 올릴 때</strong></div>
+    <div class="tb-prompt-meta-item"><span>⌨️ 넣을 입력값</span><strong>STEP 1 주제 1줄 → 나온 결과를 STEP 2·3 맨 아래에 통째로 붙여넣기</strong></div>
+    <div class="tb-prompt-meta-item"><span>✨ 나오는 결과물</span><strong>팩트체크·AI 번역투 제거·독자 반박까지 통과한 [최종 납품 완료본]</strong></div>
   </div>
-  <div class="tb-prompt-warn">
-    <strong>⚠️ 적용 전 필수 확인:</strong> 구글 드라이브에 <code>00_orders</code>(발주서함), <code>01_work</code>(체크포인트), <code>02_ready_to_post</code>(납품함) 3개 폴더를 먼저 만들어 두면 장애 복구(Resume) 기능이 100% 정상 작동합니다.
+  <div class="tb-step-bar">
+    <span class="tb-step-pill">STEP 1</span> ChatGPT·Perplexity (리서치·훅)
+    <span>→</span>
+    <span class="tb-step-pill">STEP 2</span> Claude (대본·카피)
+    <span>→</span>
+    <span class="tb-step-pill">STEP 3</span> Gemini·새창 (팩트체크·최종수정본)
   </div>
+  <div class="tb-var-legend">🔴 빨간 글씨는 바로 테스트 가능한 예시입니다 — 먼저 STEP 1을 그대로 복사해 돌려보고, 내 주제로만 바꿔 쓰세요!</div>
   <div class="tb-prompt-tabs" role="tablist">
-    <button type="button" class="tb-prompt-tab is-active" data-tab="master" role="tab" aria-selected="true">① 관제·장애복구 마스터</button>
-    <button type="button" class="tb-prompt-tab" data-tab="order" role="tab" aria-selected="false">② XML 발주서 + G1/G2 게이트</button>
-    <button type="button" class="tb-prompt-tab" data-tab="guard" role="tab" aria-selected="false">③ 토큰 폭주 방지 가드레일</button>
+    <button type="button" class="tb-prompt-tab is-active" data-tab="step1" role="tab" aria-selected="true">① STEP 1 · 리서처 &amp; 훅 설계</button>
+    <button type="button" class="tb-prompt-tab" data-tab="step2" role="tab" aria-selected="false">② STEP 2 · 대본 &amp; 카피 감독</button>
+    <button type="button" class="tb-prompt-tab" data-tab="step3" role="tab" aria-selected="false">③ STEP 3 · 팩트체커 &amp; 최종감사</button>
   </div>
   <pre class="tb-prompt-code" id="tbPromptCode03"></pre>
   <div class="tb-prompt-actions">
-    <button type="button" class="tb-prompt-copy" id="tbPromptCopy03">📋 현재 탭 프롬프트 복사하기</button>
+    <button type="button" class="tb-prompt-copy" id="tbPromptCopy03">📋 현재 STEP 프롬프트 복사하기</button>
     <span class="tb-prompt-toast" id="tbPromptToast03" aria-live="polite"></span>
   </div>
 </section>
@@ -283,62 +288,87 @@
   var box = document.getElementById('tbPromptBox03');
   if(!box) return;
   var prompts = {
-    master: `<system_architecture>
-너는 4인방 AI 콘텐츠 제작 라인의 총괄 지휘관(Orchestrator)이다.
-구글 드라이브 공용 폴더 3개(00_orders / 01_work / 02_ready_to_post)를 기준으로 아래 4단계 직렬 릴레이 관제 시스템을 구축하고 운영하라.
-</system_architecture>
+    step1: `<role>
+너는 4인방 드림팀의 [STEP 1 · 수석 리서처 & 바이럴 전략가]다.
+아래 주제에 대해 뻔한 상식 나열을 금지하고, 독자가 1.5초 안에 멈추고 저장할 핵심 팩트·통념 깨기·훅 설계도만 추출해 다음 단계(대본 감독)에게 넘겨라.
+</role>
 
-<relay_pipeline>
-- Step 1 [리서치 노드]: 주제 기반 최신 팩트 5개 + 검증 출처 URL + 훅 3종 추출 → 01_work/{job_id}_step1.xml 저장
-- Step 2 [대본·빌드 노드]: step1.xml만 읽어 59초 이내 숏폼 대본 + 컷 지시 + 9:16 썸네일 기획 → 01_work/{job_id}_step2.xml 저장
-- [AUTO G1 게이트]: 지휘관이 step2.xml을 정량 검수(59초 초과·출처 미일치·개인정보 노출 시 최대 2회 자동 반려 후 수정)
-- Step 3 [자막·세팅 노드]: G1 통과본 기반 자막(SRT)·나레이션·캡션·스레드 초안 생성 → 01_work/{job_id}_step3.xml 저장
-- [AUTO G2 게이트]: 최종 영상 규격·9:16 썸네일(1080x1920 PNG)·자막 누락 검수 후 02_ready_to_post/{job_id}/ 일괄 납품
-</relay_pipeline>
+<context>
+- 콘텐츠 주제: {{클로드 Projects 폴더 하나로 매주 3시간 걸리던 주간 보고서를 12분 만에 끝내는 법}}
+- 타깃 독자: {{금요일마다 보고서 쓰느라 야근하는 2030 직장인}}
+- 배포 채널: {{인스타 릴스(45초) + 스레드 + 블로그}}
+</context>
 
-<dashboard_and_recovery>
-1. 실시간 관제 대시보드는 입력 폼 없이 1화면에 [전체 진행률(%) / 현재 단계 / 2x2 노드 상태 카드(대기·작업중·완료·오류)]를 표시한다.
-2. RUNNING 중 3초 자동 갱신은 LLM 재호출이 아닌 경량 상태 파일(status.json)만 폴링한다.
-3. 특정 단계에서 API 오류·타임아웃 발생 시 전체 초기화 금지 → 직전 저장된 01_work/{job_id}_stepN.xml 체크포인트에서 실패 노드만 최대 2회 지수 백오프 재시도하고, 2회 실패 시 오류 원인과 수동 재개(RESUME) 버튼을 띄운다.
-4. 외부 SNS 최종 게시 및 유료 결제는 어떠한 경우에도 자동 실행 금지(반드시 사용자 최종 승인 대기).
-</dashboard_and_recovery>`,
-    order: `<work_order version="2.0">
-  <job_id>YYYYMMDD_001</job_id>
-  <topic>(여기에 제작할 주제를 1줄로 입력)</topic>
-  <target_audience>(예: 2030 직장인 · 1인 크리에이터 · AI 실무자)</target_audience>
-  <constraints>
-    <max_duration_sec>55</max_duration_sec>
-    <aspect_ratio>9:16 (1080x1920)</aspect_ratio>
-    <forbidden_items>실명, 전화번호, 계좌번호, 출처 없는 통계, 외부 초대/추천인 링크</forbidden_items>
-    <human_approval_required>SNS 최종 게시, 유료 결제</human_approval_required>
-  </constraints>
-  <quality_gates>
-    <gate id="G1" stage="after_step2" max_retries="2">
-      <check>첫 2.5초 훅에 구체적 수치 또는 손실·반전 요소 포함 여부</check>
-      <check>예상 낭독 시간 55초 이하(공백 포함 420자 이내) 준수 여부</check>
-      <check>Step 1 리서치 출처와 수치 100% 일치 여부</check>
-    </gate>
-    <gate id="G2" stage="after_step3" max_retries="2">
-      <check>완성 자막 1줄 12자 이내 가독성 및 오탈자 0건 확인</check>
-      <check>9:16 썸네일(1080x1920) + 캡션 + 스레드 초안 4종 납품 세트 누락 0건</check>
-      <check>개인정보 및 금지어 포함 0건 최종 스캔</check>
-    </gate>
-  </quality_gates>
-  <delivery_path>02_ready_to_post/{job_id}/</delivery_path>
-</work_order>`,
-    guard: `<cost_and_token_guardrail>
-1. [컨텍스트 압축 강제] 다음 단계 노드로 이전 대화 전문을 통째로 넘기지 말고, 오직 XML 표준 스키마(1,500 토큰 이내 핵심 산출물)만 전달한다.
-2. [재시도 상한선] G1/G2 품질 게이트 반려 및 API 오류 재시도는 노드당 최대 2회로 하드 리밋을 건다. 2회 초과 시 즉시 중단(HALT) 후 사람에게 원인 3줄 리포트를 보낸다.
-3. [폴링 분리] 대시보드 3초 상태 새로고침은 정적 JSON 읽기 전용으로 구현하며, 대기 상태에서 LLM 토큰을 1토큰도 소모하지 않는다.
-4. [모델 티어링] 리서치 요약·자막 줄바꿈 같은 정형 작업은 경량 모델로 처리하고, 2단계 대본 설계와 G1/G2 검수에만 고성능 모델을 배정해 1편당 API 비용을 60% 이상 절감한다.
-5. [안전 스톱] 예상 실행 시간이 5분을 초과하거나 동일 오류가 2회 반복되면 자동 서킷 브레이커를 작동해 작업을 안전 종료한다.
-</cost_and_token_guardrail>`
+<research_rules>
+1. 확인되지 않은 통계·퍼센트는 절대 지어내지 말고 [확인 필요]로 표기하라.
+2. 독자가 가장 많이 저지르는 [흔한 착각 ❌ → 실전 해법 ✅] 3쌍을 구체적 행동 단위로 뽑아라.
+3. 첫 2.5초 훅 후보 5종을 각각 다른 심리 트리거(손실회피 / 반전질문 / 시간비교 / 금기깨기 / 결과증명)로 22자 이내 작성하라.
+</research_rules>
+
+<output_format>
+다음 단계(STEP 2)에 통째로 붙여넣기 좋도록 아래 <step1_handoff> 블록 안에 압축 출력하라:
+<step1_handoff>
+1. 핵심 팩트·수치 5개 (출처 또는 [확인 필요] 명시)
+2. 흔한 착각 ❌ vs 실전 해법 ✅ 3쌍
+3. 첫 2.5초 훅 후보 5종 (각 22자 이내)
+4. 이 콘텐츠에서 반드시 넣어야 할 '시각 증거(화면 캡처/표)' 2개
+</step1_handoff>`,
+    step2: `<role>
+너는 4인방 드림팀의 [STEP 2 · 대본 & 카피 총괄 감독]다.
+맨 아래 <step1_handoff> 자료만 근거로 삼아, 추가 리서치나 지어내기 없이 즉시 촬영·업로드 가능한 4종 콘텐츠 패키지를 제작하라.
+</role>
+
+<writing_rules>
+1. 숏폼 대본은 총 45초 이내(공백 포함 360자 이하)로 작성하고, 3초마다 화면 전환·줌·텍스트 팝업 지시를 표로 붙인다.
+2. 모바일 가독성을 위해 모든 문단은 최대 3줄 이내로 끊고, 구어체 리듬을 유지한다.
+3. 인스타그램 본문은 해시태그(#) 0개, 스레드 초안은 200자 이내 진짜 사람 구어체로 작성한다.
+</writing_rules>
+
+<banned_ai_cliches>
+아래 AI 번역투·교과서 표현은 단 1글자도 쓰지 마라:
+"안녕하세요 오늘은 ~에 대해 알아보겠습니다", "~하는 것이 중요합니다", "결론적으로", "게임 체인저", "혁신적인", "다양한 측면에서", "지금 바로 시작해 보세요", "이상입니다"
+</banned_ai_cliches>
+
+<output_format>
+[1] 45초 숏폼 완성 대본 + 초 단위 컷/화면 연출 표 (| 초 | 대본 | 화면·자막 연출 |)
+[2] CapCut용 1줄 12자 분할 자막 전문
+[3] 9:16 썸네일 상단 카피 3종 (2줄, 각 줄 12자 이내)
+[4] 인스타그램 본문(해시태그 0개) + 스레드 바이럴 초안(200자 이내)
+</output_format>
+
+<step1_handoff>
+{{여기에 STEP 1에서 나온 결과 전체를 그대로 붙여넣기}}
+</step1_handoff>`,
+    step3: `<role>
+너는 4인방 드림팀의 [STEP 3 · 냉혹한 팩트체커 & 독자 반박 감사관]다.
+의례적 칭찬은 0% 금지한다. 맨 아래 <step2_draft>에서 (1) 사실·수치 오류 (2) AI 티 나는 번역투 (3) 3초 이탈 위험 구간 (4) 댓글에서 까일 독자 반박 포인트를 전수 적발한 뒤, 모든 수정이 100% 반영된 최종 납품본을 출력하라.
+</role>
+
+<audit_checklist>
+1. 팩트·과장 검증: 근거 없는 수치·단정 표현·저작권/보안 위험 문구가 없는가?
+2. 리텐션 검증: 0~2.5초 훅이 즉각적인 손실·숫자·반전을 때리는가? 45초(360자)를 넘지 않았는가?
+3. AI 문체 박멸: "~하는 것이 중요합니다", "결론적으로", 어색한 번역투가 0개인가?
+4. 독자 반박 방어: "유료 플랜만 되는 거 아닌가요?", "회사 보안 걸리면 어떡하죠?" 같은 댓글 반박을 본문/캡션에 선제 차단했는가?
+</audit_checklist>
+
+<output_format>
+[1] 🚨 결함 적발 & 수정 진단표: | 항목 | 문제 문장(원문) | 까일 이유 | 수정 방향 |
+[2] 예상 댓글 반박 TOP 2 + 1줄 모범 답글
+[3] ✅ [수정 반영 최종 납품 완료본]: 위 지적사항을 100% 반영해 바로 복사·촬영·업로드할 수 있는 최종 대본 + 12자 자막 + 인스타/스레드 완성본
+</output_format>
+
+<step2_draft>
+{{여기에 STEP 2에서 나온 결과 전체를 그대로 붙여넣기}}
+</step2_draft>`
   };
   var codeEl = document.getElementById('tbPromptCode03');
   var copyBtn = document.getElementById('tbPromptCopy03');
   var toastEl = document.getElementById('tbPromptToast03');
-  var current = 'master';
-  function render(){ codeEl.textContent = prompts[current]; }
+  var current = 'step1';
+  function render(){
+    var esc = prompts[current].replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    codeEl.innerHTML = esc.replace(/\{\{([^}]+)\}\}/g, '<span class="tb-var">$1</span>');
+  }
   box.querySelectorAll('.tb-prompt-tab').forEach(function(btn){
     btn.addEventListener('click', function(){
       current = btn.getAttribute('data-tab');
@@ -352,8 +382,8 @@
     });
   });
   copyBtn.addEventListener('click', function(){
-    var txt = prompts[current];
-    function ok(){ toastEl.textContent = '✅ 복사 완료! 작업실 오케스트레이터 설정에 붙여넣으세요.'; setTimeout(function(){ toastEl.textContent=''; }, 3200); }
+    var txt = codeEl.textContent;
+    function ok(){ toastEl.textContent = '✅ 복사 완료! 채팅창에 바로 붙여넣고 다음 STEP으로 이어가세요.'; setTimeout(function(){ toastEl.textContent=''; }, 3200); }
     if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(txt).then(ok).catch(function(){
         var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select();
@@ -383,30 +413,30 @@
     <div class="tb-prompt-meta-item"><span>⌨️ 넣을 입력값</span><strong>오늘 만들 콘텐츠 주제 1줄 + 타깃 독자 정보</strong></div>
     <div class="tb-prompt-meta-item"><span>✨ 나오는 결과물</span><strong>4역할 순차 실행 + 자체 G1/G2 반려 수정 거친 최종 완성본</strong></div>
   </div>
-  <pre id="tbKickCode03" style="margin:0 0 14px;padding:15px;background:rgba(15,23,42,0.85);border:1px solid rgba(153,246,228,0.28);border-radius:12px;color:#E2E8F0;font-family:Consolas,'Pretendard Variable',monospace;font-size:13px;line-height:1.65;white-space:pre-wrap;word-break:keep-all;max-height:300px;overflow-y:auto;">&lt;orchestrator_mode&gt;
-너는 지금부터 4명의 전문 에이전트와 최종 검수관 역할을 엄격히 분리해 순차 실행하는 '0원 드림팀 오케스트레이터'다.
-각 단계는 직전 단계의 XML 산출물만 입력으로 받으며, 검수 게이트(G1/G2)에서 결함이 나오면 스스로 수정한 최종본만 다음 단계로 넘긴다.
+  <div class="tb-var-legend is-dark">🔴 아래 빨간 예시 주제를 먼저 그대로 복사해 돌려보고, 내 주제 1줄로만 바꿔 쓰세요!</div>
+  <pre id="tbKickCode03" style="margin:0 0 14px;padding:15px;background:rgba(15,23,42,0.85);border:1px solid rgba(153,246,228,0.28);border-radius:12px;color:#E2E8F0;font-family:Consolas,'Pretendard Variable',monospace;font-size:13px;line-height:1.65;white-space:pre-wrap;word-break:keep-all;max-height:340px;overflow-y:auto;">&lt;orchestrator_mode&gt;
+너는 지금부터 채팅창 1번의 실행 안에서 4명의 전문가(리서처·대본감독·마케터·팩트체커)와 G1/G2 검수관을 순차 교대 실행하는 '원샷 0원 드림팀 오케스트레이터'다.
+중간 실패 초안은 출력하지 말고, 내부 G1/G2 자체 반려·수정을 모두 통과한 최종 완성 패키지 4종만 깔끔하게 납품하라.
 &lt;/orchestrator_mode&gt;
 
 &lt;relay_steps&gt;
-[STEP 1 · 리서처]: 입력된 주제의 핵심 팩트·수치 5개, 독자가 흔히 착각하는 함정 2개, 0~2.5초 훅 후보 3개를 정리하라. (확인 불가 수치는 [확인 필요] 표기)
-[STEP 2 · 대본/편집 감독]: STEP 1 결과로 45초 이내(공백 포함 360자 이하) 숏폼 대본과 초 단위 컷/화면 연출 표를 작성하라.
-[AUTO G1 검수관]: STEP 2 대본이 (a) 첫 2.5초 훅 강도 (b) 45초 초과 여부 (c) 뻔한 교과서 어투 0% 기준을 통과하는지 100점 채점하고, 85점 미만 항목을 즉시 자체 수정하라.
-[STEP 3 · 자막/배포 마케터]: G1 통과본으로 ① 1줄 12자 분할 자막 ② 9:16 썸네일 상단 카피 2줄(14자 이내) ③ 인스타그램 캡션(해시태그 0개) ④ 스레드 바이럴 초안(구어체 200자 이내)을 제작하라.
-[AUTO G2 최종 검수관]: 전체 4종 산출물에서 개인정보·오탈자·과장 표현을 최종 점검하고 [납품 완료 체크표]를 출력하라.
+[STEP 1 · 리서처]: 입력 주제의 검증 팩트 5개 + 독자 흔한 착각 ❌ vs 실전 해법 ✅ 2쌍 + 0~2.5초 훅 후보 3개를 설계하라. (근거 없는 수치는 [확인 필요] 표기)
+[STEP 2 · 대본/편집 감독]: 45초 이내(공백 포함 360자 이하) 숏폼 대본과 초 단위 컷/줌/B-roll 연출 표를 작성하라.
+[AUTO G1 검수관]: (a) 2.5초 훅 강도 (b) 360자 초과 여부 (c) AI 번역투("~하는 것이 중요합니다", "결론적으로", "게임 체인저") 0건 여부를 100점 채점하고, 90점 미만 항목을 즉시 자체 수정하라.
+[STEP 3 · 배포 마케터]: G1 통과본으로 ① CapCut 12자 분할 자막 ② 9:16 썸네일 상단 카피 2줄(12자 이내) ③ 인스타 본문(해시태그 0개) ④ 스레드 구어체 초안(200자 이내)을 제작하라.
+[AUTO G2 최종 감사관]: 예상 댓글 반박 TOP 2를 선제 차단하고, 개인정보·오탈자·과장 표현을 최종 정리하라.
 &lt;/relay_steps&gt;
 
-&lt;output_rule&gt;
-중간 잡담 없이 아래 4개 최종 납품 블록만 깔끔하게 정리해 출력하라:
-1. [G1·G2 검수 통과 리포트] (수정 전후 개선 2줄 요약)
-2. [45초 완성 대본 + 초 단위 화면 연출 표]
-3. [CapCut용 12자 분할 자막 + 9:16 썸네일 문구]
-4. [인스타 본문 + 스레드 업로드 초안]
-&lt;/output_rule&gt;
+&lt;output_format&gt;
+1. [G1·G2 자체 검수 통과 리포트] (자체 수정한 핵심 결함 2줄 요약)
+2. [45초 최종 완성 대본 + 초 단위 화면 연출 표]
+3. [CapCut용 12자 분할 자막 + 9:16 썸네일 문구 2종]
+4. [인스타 본문(해시태그 0개) + 스레드 구어체 초안 + 예상 댓글 반박 답글 2개]
+&lt;/output_format&gt;
 
 &lt;order_input&gt;
-주제: (여기에 원하는 주제를 1줄로 입력)
-타깃: (예: 2030 직장인 · 1인 사업자)
+주제: {{유료 AI 툴 추가 결제 없이 지금 쓰는 클로드·ChatGPT로 콘텐츠 팀 4명 효과 내는 법}}
+타깃: {{혼자서 릴스·블로그·스레드를 다 굴려야 하는 1인 크리에이터·직장인}}
 &lt;/order_input&gt;</pre>
   <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
     <button type="button" id="tbKickCopy03" style="padding:11px 20px;border:none;border-radius:10px;background:#14B8A6;color:#0F172A;font-size:14.5px;font-weight:900;cursor:pointer;font-family:inherit;">🔥 0원 릴레이 프롬프트 복사하기</button>
@@ -657,6 +687,15 @@
       if(tag!=='INPUT'&&tag!=='TEXTAREA'){e.preventDefault();openSearch('');}
     }
   });
+  (function initTbVarHighlights(){
+    var re=new RegExp('\x7b\x7b([^\x7d]+)\x7d\x7d','g');
+    document.querySelectorAll('pre[id^="tbKickCode"]').forEach(function(el){
+      var raw=el.textContent||'';
+      if(raw.indexOf('{{')===-1)return;
+      var esc=raw.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      el.innerHTML=esc.replace(re,'<span class="tb-var">$1</span>');
+    });
+  })();
 })();
 </script>
 </body>

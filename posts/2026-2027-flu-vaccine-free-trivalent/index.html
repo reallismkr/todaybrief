@@ -458,6 +458,15 @@
       if(tag!=='INPUT'&&tag!=='TEXTAREA'){e.preventDefault();openSearch('');}
     }
   });
+  (function initTbVarHighlights(){
+    var re=new RegExp('\x7b\x7b([^\x7d]+)\x7d\x7d','g');
+    document.querySelectorAll('pre[id^="tbKickCode"]').forEach(function(el){
+      var raw=el.textContent||'';
+      if(raw.indexOf('{{')===-1)return;
+      var esc=raw.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      el.innerHTML=esc.replace(re,'<span class="tb-var">$1</span>');
+    });
+  })();
 })();
 </script>
 </body>
