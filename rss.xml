@@ -6,6 +6,13 @@
     <description>생활경제·지원금·건강·이슈를 가장 명확하게 정리하는 디지털 브리핑 매거진</description>
     <language>ko</language>
     <item>
+      <title>AI 5인방 한 단톡방에 모으는 법 — 셋톡(SetTalk) 그림 세팅 가이드 + 클로드 팀장 프롬프트</title>
+      <link>https://todaybrief.kr/posts/settok-ai-groupchat-5-agents-guide/</link>
+      <guid>https://todaybrief.kr/posts/settok-ai-groupchat-5-agents-guide/</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>클로드·뮤즈·피클·챗GPT·버드 5명의 AI와 가족·팀원까지 한 단톡방에 모아 협업하는 셋톡(chat.gonipro.app) 1분 그림 세팅 가이드부터, 클로드 팀장 임명·@all 업무 분배·토큰 폭주 방지 히든 킥 프롬프트까지 한 번에 정리했습니다.</description>
+    </item>
+    <item>
       <title>2026 자동차세 2기분 12/31 마감과 2027 1월 연납 4.58% 할인 총정리</title>
       <link>https://todaybrief.kr/posts/2026-2027-car-tax-2nd-half-annual-prepayment-discount/</link>
       <guid>https://todaybrief.kr/posts/2026-2027-car-tax-2nd-half-annual-prepayment-discount/</guid>
@@ -39,13 +46,6 @@
       <guid>https://todaybrief.kr/posts/chatgpt-capcut-10min-auto-video-editing-skill-guide/</guid>
       <pubDate>Mon, 21 Dec 2026 09:00:00 +0900</pubDate>
       <description>ChatGPT로 잘 터진 영상의 편집 DNA를 XML 스타일 시트로 역설계하고, 촬영본을 초 단위 편집 지시서(EDL)로 변환해 CapCut에서 10분 만에 내 스타일 영상을 완성·스킬로 영구 저장하는 실전 파이프라인과 바이럴 리텐션 닥터 히든 킥을 정리했습니다.</description>
-    </item>
-    <item>
-      <title>AI 4인방 드림팀 작업실 세팅 가이드, 장애 복구·0원 대체 프롬프트까지</title>
-      <link>https://todaybrief.kr/posts/ai-4-agent-dreamteam-workflow-pickle-commander-guide/</link>
-      <guid>https://todaybrief.kr/posts/ai-4-agent-dreamteam-workflow-pickle-commander-guide/</guid>
-      <pubDate>Mon, 21 Dec 2026 09:00:00 +0900</pubDate>
-      <description>리서치·대본·자막·최종 검수를 4명의 AI 에이전트가 릴레이로 처리하는 드림팀 작업실 아키텍처, 실무 장애 복구·G1/G2 품질 게이트·XML 발주서·토큰 폭주 방지 마스터 프롬프트, 유료 가입 없이 클로드+GPT로 0원 대체 오케스트레이션하는 히든 킥까지 정리했습니다.</description>
     </item>
     <item>
       <title>2026 기부금 세액공제 12/31 마감: 구간별 환급표와 40% 가산세</title>
