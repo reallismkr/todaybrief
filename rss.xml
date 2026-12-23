@@ -6,6 +6,13 @@
     <description>생활경제·지원금·건강·이슈를 가장 명확하게 정리하는 디지털 브리핑 매거진</description>
     <language>ko</language>
     <item>
+      <title>클로드 /effects orbit: 14초 만에 말로 영상 3D 이펙트 56종 적용법</title>
+      <link>https://todaybrief.kr/posts/claude-code-effects-orbit-14sec-video-editing-guide/</link>
+      <guid>https://todaybrief.kr/posts/claude-code-effects-orbit-14sec-video-editing-guide/</guid>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+      <description>프리미어·애프터이펙트 없이 Claude Code 무료 스킬(claude-video-effects 56종+보너스 3종)로 머리 뒤 3D 오빗 이펙트(/effects orbit)를 적용하는 1줄 설치법, 멀티 이펙트 복붙 프롬프트, 1문장 리터치+CapCut 효과음 타임코드 히든 킥까지 정리했습니다.</description>
+    </item>
+    <item>
       <title>AI 5인방 한 단톡방에 모으는 법 — 셋톡(SetTalk) 그림 세팅 가이드 + 클로드 팀장 프롬프트</title>
       <link>https://todaybrief.kr/posts/settok-ai-groupchat-5-agents-guide/</link>
       <guid>https://todaybrief.kr/posts/settok-ai-groupchat-5-agents-guide/</guid>
@@ -207,13 +214,6 @@
       <guid>https://todaybrief.kr/posts/2026-nhis-copayment-ceiling-refund-trap/</guid>
       <pubDate>Sat, 12 Dec 2026 09:00:00 +0900</pubDate>
       <description>2026년 건강보험 본인부담상한제 소득 1~10분위 상한액(90만~843만 원)과 요양병원 120일 초과 상한액(143만~1,096만 원), 비급여·상급병실·임플란트 제외 항목, 대법원 실손보험 환수 판례와 3년 소멸시효·지급동의계좌 등록법을 정리했습니다.</description>
-    </item>
-    <item>
-      <title>2026 연말정산 부양가족 인적공제: 소득 100만 원 함정과 40% 가산세</title>
-      <link>https://todaybrief.kr/posts/2026-dependent-tax-deduction-income-trap/</link>
-      <guid>https://todaybrief.kr/posts/2026-dependent-tax-deduction-income-trap/</guid>
-      <pubDate>Sat, 12 Dec 2026 09:00:00 +0900</pubDate>
-      <description>2026년 귀속 연말정산 부양가족 기본공제(1인당 150만 원) 소득금액 100만 원(근로 500만 원) 기준, 부모님 국민연금 과세 516만 원 vs 유족연금 비과세, 양도소득·일용직 예외, 과다공제 10%·40% 가산세와 맞벌이 부부 몰아주기 전략을 정리했습니다.</description>
     </item>
   </channel>
 </rss>
