@@ -35,7 +35,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="/assets/style.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-HHY2T8TDVH"></script>
-  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());var _c={};try{var _u=navigator.userAgent||'',_r=document.referrer||'';if(!/utm_source=/i.test(location.search)&&(!_r||_r.indexOf(location.origin+'/ai/')===0)&&!sessionStorage.getItem('_tb_src')){var _s=/Instagram/i.test(_u)?'instagram':(/Barcelona/i.test(_u)?'threads':'');if(_s){var _l=new URL(location.href);_l.searchParams.set('utm_source',_s);_l.searchParams.set('utm_medium','social');_c.page_location=_l.toString();sessionStorage.setItem('_tb_src',_s);}}}catch(e){}gtag('config','G-HHY2T8TDVH',_c);</script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());var _c={};try{var _u=navigator.userAgent||'',_r=document.referrer||'',_sp=new URLSearchParams(location.search),_us=_sp.get('utm_source'),_uc=_sp.get('utm_campaign');if(_us)sessionStorage.setItem('_tb_src',_us);if(_uc)sessionStorage.setItem('_tb_utm_campaign',_uc);if(!_us&&!_uc&&(!_r||_r.indexOf(location.origin+'/ai/')===0)&&!sessionStorage.getItem('_tb_src')){var _s=/Instagram/i.test(_u)?'instagram':(/Barcelona/i.test(_u)?'threads':'');if(_s){var _l=new URL(location.href);_l.searchParams.set('utm_source',_s);_l.searchParams.set('utm_medium','social');_c.page_location=_l.toString();sessionStorage.setItem('_tb_src',_s);}}}catch(e){}gtag('config','G-HHY2T8TDVH',_c);window._tbTrack=function(n,p){try{if(typeof gtag!=='function')return;var d=Object.assign({},p||{});var c=new URLSearchParams(location.search).get('utm_campaign')||sessionStorage.getItem('_tb_utm_campaign')||'';if(d.utm_campaign===undefined)d.utm_campaign=c;gtag('event',n,d);}catch(_e){}};</script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8692886009131684" crossorigin="anonymous"></script>
   
 </head>
@@ -821,6 +821,9 @@
         promptCopyBtn.setAttribute('data-orig-label',promptCopyBtn.textContent);
       }
       var origLabel=promptCopyBtn.getAttribute('data-orig-label');
+      var _pBox=promptCopyBtn.closest('.tb-prompt-box');
+      var _pId=promptCopyBtn.getAttribute('data-prompt-id')||promptCopyBtn.id||(_pBox&&(_pBox.getAttribute('data-prompt-id')||(_pBox.querySelector('.tb-prompt-tag,.tb-prompt-title')||{}).textContent))||origLabel||'prompt';
+      if(window._tbTrack)window._tbTrack('copy_prompt',{page_path:location.pathname,item_id:String(_pId).trim().slice(0,80)});
       promptCopyBtn.classList.add('is-copied');
       promptCopyBtn.textContent='✅ 복사 완료! 바로 붙여넣기 하세요';
       if(promptCopyBtn._copyTimer)clearTimeout(promptCopyBtn._copyTimer);
