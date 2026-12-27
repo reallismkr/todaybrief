@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>챗GPT로 인터넷 노출 내 개인정보 찾고 삭제 요청문까지 3분 자동화 | 투데이브리프 (TODAY BRIEF)</title>
+  <meta name="description" content="챗GPT 실시간 웹검색과 구글 정밀 검색어(Dorking)로 인터넷에 노출된 내 개인정보를 3분 만에 진단하고, 개인정보 보호법 제36조·GDPR 제17조 기반 공식 삭제 요청문 작성부터 매주 자동 모니터링(Scheduled Tasks), 한국인 필수 공식 삭제 경로 3종까지 한 페이지에 완결한 실전 보안 가이드입니다.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="투데이브리프">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="canonical" href="https://todaybrief.kr/posts/chatgpt-personal-info-exposure-check-delete-guide/">
+  <link rel="alternate" type="application/rss+xml" title="투데이브리프 RSS" href="https://todaybrief.kr/rss.xml">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="투데이브리프">
+  <meta property="og:title" content="챗GPT로 인터넷 노출 내 개인정보 찾고 삭제 요청문까지 3분 자동화">
+  <meta property="og:description" content="챗GPT 실시간 웹검색과 구글 정밀 검색어(Dorking)로 인터넷에 노출된 내 개인정보를 3분 만에 진단하고, 개인정보 보호법 제36조·GDPR 제17조 기반 공식 삭제 요청문 작성부터 매주 자동 모니터링(Scheduled Tasks), 한국인 필수 공식 삭제 경로 3종까지 한 페이지에 완결한 실전 보안 가이드입니다.">
+  <meta property="og:url" content="https://todaybrief.kr/posts/chatgpt-personal-info-exposure-check-delete-guide/">
+  <meta property="og:image" content="https://todaybrief.kr/images/chatgpt-personal-info-exposure-check-delete-guide.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:image" content="https://todaybrief.kr/images/chatgpt-personal-info-exposure-check-delete-guide.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="챗GPT로 인터넷 노출 내 개인정보 찾고 삭제 요청문까지 3분 자동화">
+  <meta name="twitter:description" content="챗GPT 실시간 웹검색과 구글 정밀 검색어(Dorking)로 인터넷에 노출된 내 개인정보를 3분 만에 진단하고, 개인정보 보호법 제36조·GDPR 제17조 기반 공식 삭제 요청문 작성부터 매주 자동 모니터링(Scheduled Tasks), 한국인 필수 공식 삭제 경로 3종까지 한 페이지에 완결한 실전 보안 가이드입니다.">
+  <meta name="google-site-verification" content="ftmtARZlo_2cziLpApXZq9MX8gk785AqdKs4fHgmx3o">
+  <meta name="naver-site-verification" content="0019609bd89e8e938ee77969c3fd05b79a3488bf">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-HHY2T8TDVH"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());var _c={};try{var _u=navigator.userAgent||'',_r=document.referrer||'',_sp=new URLSearchParams(location.search),_us=_sp.get('utm_source'),_uc=_sp.get('utm_campaign'),_sd=_sp.get('d'),_st=_sp.get('t');if(_us)sessionStorage.setItem('_tb_src',_us);if(_uc)sessionStorage.setItem('_tb_utm_campaign',_uc);if(!_us&&!_uc&&(_sd||_st)){var _ss=_sd?'instagram':'threads',_sc=_sd||_st,_l=new URL(location.href);_l.searchParams.set('utm_source',_ss);_l.searchParams.set('utm_medium','dm');_l.searchParams.set('utm_campaign',_sc);_c.page_location=_l.toString();sessionStorage.setItem('_tb_src',_ss);sessionStorage.setItem('_tb_utm_campaign',_sc);}else if(!_us&&!_uc&&(!_r||_r.indexOf(location.origin+'/ai/')===0)&&!sessionStorage.getItem('_tb_src')){var _s=/Instagram/i.test(_u)?'instagram':(/Barcelona/i.test(_u)?'threads':'');if(_s){var _l2=new URL(location.href);_l2.searchParams.set('utm_source',_s);_l2.searchParams.set('utm_medium','social');_c.page_location=_l2.toString();sessionStorage.setItem('_tb_src',_s);}}}catch(e){}gtag('config','G-HHY2T8TDVH',_c);window._tbTrack=function(n,p){try{if(typeof gtag!=='function')return;var d=Object.assign({},p||{});var q=new URLSearchParams(location.search);var c=q.get('utm_campaign')||q.get('d')||q.get('t')||sessionStorage.getItem('_tb_utm_campaign')||'';if(d.utm_campaign===undefined)d.utm_campaign=c;gtag('event',n,d);}catch(_e){}};</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8692886009131684" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "챗GPT로 인터넷 노출 내 개인정보 찾고 삭제 요청문까지 3분 자동화",
+  "description": "챗GPT 실시간 웹검색과 구글 정밀 검색어(Dorking)로 인터넷에 노출된 내 개인정보를 3분 만에 진단하고, 개인정보 보호법 제36조·GDPR 제17조 기반 공식 삭제 요청문 작성부터 매주 자동 모니터링(Scheduled Tasks), 한국인 필수 공식 삭제 경로 3종까지 한 페이지에 완결한 실전 보안 가이드입니다.",
+  "datePublished": "2026-12-27T09:00:00+09:00",
+  "dateModified": "2026-12-27T09:00:00+09:00",
+  "author": {
+    "@type": "Organization",
+    "name": "투데이브리프 편집팀"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "IOG (아이오지)",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://todaybrief.kr/assets/icon-512.png",
+      "width": 512,
+      "height": 512
+    }
+  },
+  "mainEntityOfPage": "https://todaybrief.kr/posts/chatgpt-personal-info-exposure-check-delete-guide/",
+  "image": [
+    "https://todaybrief.kr/images/chatgpt-personal-info-exposure-check-delete-guide.jpg"
+  ]
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://todaybrief.kr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "이슈·밀리터리",
+      "item": "https://todaybrief.kr/category/issue/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "챗GPT로 인터넷 노출 내 개인정보 찾고 삭제 요청문까지 3분 자동화",
+      "item": "https://todaybrief.kr/posts/chatgpt-personal-info-exposure-check-delete-guide/"
+    }
+  ]
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Q1. ChatGPT에 내 이름이나 전화번호를 입력하면 AI 학습에 쓰이지 않나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1~2단계 점검 시 ChatGPT 새 대화 상단에서 임시 채팅(Temporary Chat)을 켜면 대화 기록이 저장되지 않고 모델 학습에도 사용되지 않습니다. 일반 채팅을 쓸 때도 설정 > 데이터 제어 > 모두를 위한 모델 개선을 OFF로 전환하고, 주민등록번호·계좌번호·상세 동호수는 절대 입력하지 않는 것이 안전합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Q2. 구글 '나에 관한 결과'에서 삭제되면 원본 웹사이트 글도 자동으로 사라지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. myactivity.google.com/results-about-you는 구글 검색 결과(색인)에서 내 연락처가 노출되지 않도록 숨겨주는 기능입니다. 원본 웹사이트 게시물까지 완전히 지우려면 본문 프롬프트 2로 생성한 「개인정보 보호법」 제36조(해외는 GDPR 제17조·CCPA) 공식 삭제 요청문을 해당 사이트 관리자에게 함께 발송해야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Q3. 예약 작업(Scheduled Tasks)은 왜 임시 채팅에서 만들 수 없나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ChatGPT 예약 작업은 정해진 일정마다 대화 스레드에 결과를 기록하고 푸시·이메일 알림을 보내야 하므로 일반 채팅창에서만 생성됩니다. 따라서 3단계 주간 자동 감시에는 전화번호 전체나 집 주소를 넣지 말고 공개 이름·닉네임·이메일 아이디 앞부분만 입력해 안전하게 운영하세요."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <a class="brand" href="/">
+          <span class="brand-en">TODAY<span>BRIEF</span></span>
+          <span class="brand-ko">투데이브리프</span>
+        </a>
+        <button type="button" class="search-btn search-btn-mobile" data-open-search aria-label="브리핑 검색">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span>검색</span>
+        </button>
+      </div>
+      <div class="header-right">
+        <nav class="nav" aria-label="주 메뉴">
+          <a href="/category/policy/">지원금·정책</a>
+        <a href="/category/finance/">금융·절세</a>
+        <a href="/category/health/">건강·생활</a>
+        <a href="/category/issue/" class="active">이슈·밀리터리</a>
+        <a href="/tools/">3초 계산기</a>
+        </nav>
+        <button type="button" class="search-btn" data-open-search aria-label="브리핑 검색">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span>검색</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    
+        <article class="article-wrap">
+          <div class="container narrow">
+            <div class="breadcrumb">
+              <a href="/">홈</a> &rsaquo; <a href="/category/issue/">이슈·밀리터리</a>
+            </div>
+            <h1 class="article-title">챗GPT로 인터넷 노출 내 개인정보 찾고 삭제 요청문까지 3분 자동화</h1>
+            <div class="article-meta">
+              <span>발행일 2026-12-27</span>
+              <span>수정일 2026-12-27</span>
+              <span>투데이브리프 편집팀</span>
+              <button type="button" class="copy-btn" data-copy-url="https://todaybrief.kr/posts/chatgpt-personal-info-exposure-check-delete-guide/">링크 복사</button>
+            </div>
+            <figure class="article-hero"><img src="/images/chatgpt-personal-info-exposure-check-delete-guide.jpg" alt="밝은 에디토리얼 화이트 스튜디오 배경 위에 매트 화이트 글래스 보안 방패와 투명 돋보기, 딥 틸 체크 배지가 배치된 미니멀 3D 보안 가이드 대표 이미지" width="1200" height="675" fetchpriority="high" decoding="async"></figure>
+            <div class="summary-box"><strong>핵심 요약</strong><p>인터넷에 흩어진 내 이름·전화번호·이메일·과거 게시물 노출 여부를 챗GPT로 3분 만에 전수 진단하고, 국내외 사이트 삭제 요청문 작성과 매주 자동 보안 모니터링까지 한 번에 끝내는 실전 보안 가이드입니다. 실행 전 10초 임시 채팅·데이터 제어 보안 세팅, 복붙 프롬프트 3종(노출 진단·법적 삭제 요청문·예약 작업 감시), 한국인 필수 공식 3종 경로(구글 나에 관한 결과·KISA 털린 내 정보 찾기·개인정보보호위원회 지우개 서비스)와 동명이인 필터링·원본 삭제 히든 팁까지 한곳에 정리했습니다.</p></div>
+            <details class="toc-box" open><summary class="toc-summary"><span>목차 (6개 항목)</span><span style="font-size:12px;color:#64748b;">접기/펼치기</span></summary><ol class="toc-list"><li><a href="#sec-1">실행 전 10초 보안 세팅 &amp; 기존 수동 점검 vs 3분 자동화 비교</a></li><li><a href="#sec-2">바로 복붙하는 개인정보 노출 탐지 &amp; 법적 삭제 요청문 조립기</a></li><li><a href="#sec-3">한국인 필수 3종 공식 삭제·조회 경로 비교표 &amp; 법적 근거</a></li><li><a href="#sec-4">오늘의 히든 킥 — ChatGPT 예약 작업(Scheduled Tasks) 매주 자동 보안 감시</a></li><li><a href="#sec-5">더 정확하게 쓰는 히든 팁 &amp; 적용 전 10초 체크리스트</a></li><li><a href="#sec-6">자주 묻는 질문 (FAQ)</a></li></ol></details>
+            <div class="article-body">
+              <p>오래전 가입한 커뮤니티 게시글, 공개 PDF·엑셀 명단, 잊고 지낸 블로그 프로필이나 해외 데이터 브로커 페이지에는 내 이름과 이메일, 전화번호가 본인도 모르는 사이 남아 있는 경우가 많습니다. 일일이 포털과 검색엔진을 뒤져 찾고 사이트마다 법적 삭제 요청 이메일을 쓰려면 반나절이 훌쩍 지나갑니다.</p>
+<p>이 가이드는 <strong>챗GPT 실시간 웹검색 + 구글 정밀 검색어(Dorking) + 국내외 공식 삭제 경로</strong>를 하나로 묶어, 내 디지털 발자국 진단부터 법적 삭제 요청문 작성, 매주 자동 모니터링까지 <strong>3분 만에 끝내는 1차 실전 보안 매뉴얼</strong>입니다. 아래 10초 보안 세팅만 먼저 확인한 뒤 프롬프트 3종을 순서대로 복사해 바로 실행하세요.</p>
+<hr>
+<section class="tb-info-card" aria-label="AI #09 3초 핵심 인포메이션 카드">
+  <div class="tb-info-head">
+    <span class="tb-info-badge">AI #09 · 3초 요약 카드</span>
+    <span class="tb-info-sub">챗GPT 인터넷 노출 개인정보 전수 진단 &amp; 삭제 요청문 3분 자동화</span>
+  </div>
+  <div class="tb-info-grid">
+    <div class="tb-info-cell">
+      <div class="tb-info-label">01 · 해결하는 문제</div>
+      <div class="tb-info-val">공개 웹·PDF·커뮤니티·해외 브로커에 흩어진 내 개인정보 수동 탐색 및 삭제 요청문 작성 부담</div>
+    </div>
+    <div class="tb-info-cell">
+      <div class="tb-info-label">02 · 소요 시간 &amp; 비용</div>
+      <div class="tb-info-val">보안 세팅 10초 + 노출 진단·삭제 요청문 생성 약 3분 · 공식 정부·구글 도구 포함 전 과정 0원</div>
+    </div>
+    <div class="tb-info-cell">
+      <div class="tb-info-label">03 · 필수 보안 세팅</div>
+      <div class="tb-info-val">1~2단계 <strong>임시 채팅(Temporary Chat)</strong> 또는 데이터 제어 OFF · 주민번호·계좌번호 입력 금지</div>
+    </div>
+    <div class="tb-info-cell">
+      <div class="tb-info-label">04 · 맨 아래 히든 킥</div>
+      <div class="tb-info-val">ChatGPT 예약 작업(<code>Scheduled Tasks</code>) 매주 월요일 09:00 자동 감시 + 공식 3종 원스톱 루틴</div>
+    </div>
+  </div>
+  <div class="tb-info-steps">
+    <div class="tb-info-step"><b>STEP 1 · 10초 보안 세팅</b>임시 채팅 켜기 · 최소 식별자만 입력 준비</div>
+    <div class="tb-info-step"><b>STEP 2 · 진단 &amp; 삭제문</b>노출 표 + 구글 정밀 검색어 5종 → 법적 삭제 요청문 생성</div>
+    <div class="tb-info-step"><b>STEP 3 · 공식 경로 &amp; 자동화</b>구글·KISA·지우개 동시 접수 + 매주 자동 감시 등록</div>
+  </div>
+</section>
+<h2 id="sec-1">1. 실행 전 10초 보안 세팅 &amp; 기존 수동 점검 vs 3분 자동화 비교</h2>
+<p>개인정보 노출 여부를 점검할 때 가장 먼저 챙겨야 할 원칙은 <strong>점검 과정에서 내 민감정보가 학습 데이터나 대화 기록에 남지 않도록 차단하는 것</strong>입니다. ChatGPT에 프롬프트를 붙여넣기 전 아래 3가지를 10초만 확인하세요.</p>
+<ul><li><strong>임시 채팅(Temporary Chat) 켜기</strong>: ChatGPT 새 대화 상단에서 <strong>임시 채팅</strong>을 켜면 대화 기록이 저장되지 않고 모델 학습에도 사용되지 않습니다. <em>(1~2단계 민감 탐색 시 필수 권장)</em></li><li><strong>데이터 제어(Data controls) OFF</strong>: 일반 채팅을 함께 사용한다면 <code>설정 &gt; 데이터 제어 &gt; 모두를 위한 모델 개선(Improve the model for everyone)</code> 옵션을 <strong>OFF</strong>로 전환해 두세요.</li><li><strong>절대 입력 금지 항목</strong>: 주민등록번호, 은행 계좌번호, 카드번호, 아파트 상세 동·호수는 어떤 프롬프트에도 절대 입력하지 않습니다. 오직 공개 웹에서 대조할 최소 식별자(이름·닉네임·공개 확인용 이메일·선택 시/구 단위)만 사용합니다.</li></ul>
+<section class="tb-ed-box" aria-label="수동 개인정보 점검과 챗GPT 3분 자동화 비교">
+  <div class="tb-ed-head">
+    <div class="tb-ed-head-left">
+      <h3 class="tb-ed-title">AI #09 · BEFORE / AFTER 비교표</h3>
+    </div>
+    <span class="tb-ed-note">개인 디지털 발자국 진단 · 삭제 요청 · 정기 모니터링 기준</span>
+  </div>
+  <div class="tb-ed-table-wrap">
+    <table class="tb-ed-table">
+      <thead>
+        <tr>
+          <th style="width:20%;">비교 항목</th>
+          <th style="width:40%;">기존 수동 점검 (Before)</th>
+          <th style="width:40%;">챗GPT + 공식 3종 3분 자동화 (After)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="tb-ed-role">노출 범위 탐색</td>
+          <td>구글·네이버에 내 이름만 검색해 동명이인 결과 속에서 1시간 이상 헤맴</td>
+          <td>실시간 웹검색 3단계 위험도 분류 + <strong>구글 정밀 검색어(Dorking) 5종</strong> 자동 생성</td>
+        </tr>
+        <tr>
+          <td class="tb-ed-role">공개 파일 추적</td>
+          <td>공개 PDF·엑셀·한글(HWP) 명단에 연락처가 남아 있어도 발견하기 어려움</td>
+          <td><code>filetype:pdf OR filetype:xlsx OR filetype:hwp</code> 전용 정밀 검색어 10초 교차검증</td>
+        </tr>
+        <tr>
+          <td class="tb-ed-role">삭제 요청문 작성</td>
+          <td>단순 삭제 부탁 메일을 보내 거절되거나 해외 사이트 영문 문의에서 막힘</td>
+          <td><strong>「개인정보 보호법」 제36조 · GDPR 제17조 · CCPA</strong> 필수 5요소 국문·영문 즉시 생성</td>
+        </tr>
+        <tr>
+          <td class="tb-ed-role">삭제 완결성</td>
+          <td>구글 검색 제외만 신청하고 원본 웹사이트 게시물은 그대로 방치</td>
+          <td><strong>구글 색인 비노출 + 원본 삭제 요청 + KISA·지우개</strong> 3종 공식 경로 동시 처리</td>
+        </tr>
+        <tr>
+          <td class="tb-ed-role">사후 모니터링</td>
+          <td>한 번 점검 후 잊어버려 신규 유출·재노출을 몇 달 뒤에야 인지</td>
+          <td><strong>ChatGPT 예약 작업(Scheduled Tasks)</strong>으로 매주 월요일 09:00 자동 점검</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<hr>
+<h2 id="sec-2">2. 바로 복붙하는 개인정보 노출 탐지 &amp; 법적 삭제 요청문 조립기</h2>
+<p>아래 1·2번 탭은 <strong>임시 채팅(Temporary Chat)</strong>을 켠 ChatGPT 대화창에서 순서대로 실행하세요. 먼저 <strong>프롬프트 1</strong>로 공개 웹 노출 진단표와 구글 정밀 검색어 5종을 뽑고, 삭제가 필요한 URL이 확인되면 <strong>프롬프트 2</strong>에 URL만 넣어 국내·해외 공식 삭제 요청문을 바로 생성합니다.</p>
+<section class="tb-prompt-box" id="tbPromptBox09" aria-label="AI #09 챗GPT 개인정보 노출 탐지 및 삭제 요청문 조립기">
+  <div class="tb-prompt-head">
+    <span class="tb-prompt-title">챗GPT 개인정보 노출 탐지 &amp; 법적 삭제 요청문 조립기</span>
+    <span class="tb-prompt-tag">AI #09 · 임시 채팅(Temporary Chat) 권장</span>
+  </div>
+  <div class="tb-prompt-meta">
+    <div class="tb-prompt-meta-item"><span>언제 쓰나</span><strong>내 이름·이메일·전화번호의 공개 웹 노출을 점검하고 공식 삭제 요청문을 바로 뽑을 때</strong></div>
+    <div class="tb-prompt-meta-item"><span>넣을 입력값</span><strong>프롬프트 1: 이름·닉네임·이메일(민감정보 제외) / 프롬프트 2: 삭제 대상 URL·노출 항목</strong></div>
+    <div class="tb-prompt-meta-item"><span>나오는 결과물</span><strong>3단계 위험도 노출표 + 구글 정밀 검색어 5종 / 국·영문 법적 삭제 요청문 + 3단계 체크리스트</strong></div>
+  </div>
+  <div class="tb-prompt-warn">
+    <strong>실행 전 10초 보안 세팅:</strong> ChatGPT 새 대화 상단에서 <strong>임시 채팅(Temporary Chat)</strong>을 켜거나, <code>설정 &gt; 데이터 제어 &gt; 모두를 위한 모델 개선</code>을 <strong>OFF</strong>로 전환한 뒤 붙여넣으세요. 주민등록번호·계좌번호·상세 동호수는 절대 입력하지 마세요.
+  </div>
+  <div class="tb-var-legend">대괄호 예시 슬롯만 본인 확인용 정보로 바꿔 입력하세요. 복사 버튼 클릭 시 전문이 깔끔하게 복사됩니다.</div>
+  <div class="tb-prompt-tabs" role="tablist">
+    <button type="button" class="tb-prompt-tab is-active" data-tab="p1" role="tab" aria-selected="true">프롬프트 1 · 노출 전수 탐지 + 구글 Dorking 5종</button>
+    <button type="button" class="tb-prompt-tab" data-tab="p2" role="tab" aria-selected="false">프롬프트 2 · 국내·해외 법적 삭제 요청문 생성</button>
+  </div>
+  <pre class="tb-prompt-code" id="tbPromptCode09"></pre>
+  <div class="tb-prompt-actions">
+    <button type="button" class="tb-prompt-copy" id="tbPromptCopy09">현재 탭 프롬프트 복사하기</button>
+    <span class="tb-prompt-toast" id="tbPromptToast09" aria-live="polite"></span>
+  </div>
+</section>
+<script>
+(function(){
+  var box = document.getElementById('tbPromptBox09');
+  if(!box) return;
+  var prompts = {
+    p1: `<role>
+너는 대한민국 개인정보 보호법과 글로벌 OSINT(공개출처정보) 보안 점검에 특화된 '개인 디지털 발자국 진단 전문가'다.
+</role>
+
+<objective>
+사용자가 입력한 최소 식별 정보를 바탕으로 ① 공개 웹(검색엔진·포털·SNS·문서·해외 데이터 브로커)에 노출된 흔적을 실시간 웹검색으로 찾아 위험도별로 분류하고, ② 검색 봇이 접근하지 못하는 페이지까지 사용자가 직접 10초 만에 교차 확인할 수 있는 '구글 정밀 검색어(Google Dorking) 5종'을 생성한다.
+</objective>
+
+<input_slots>
+- 이름(또는 영문명): [예: 홍길동 / Gildong Hong]
+- 자주 쓰는 닉네임·아이디: [예: gildong99]
+- 공개 확인용 이메일: [예: gildong@example.com]
+- 전화번호(선택 · 뒷자리 또는 하이픈 형식): [예: 010-1234-5678 또는 생략]
+- 거주 시/구(선택 · 상세 동호수 입력 금지): [예: 서울시 강남구 또는 생략]
+</input_slots>
+
+<rules>
+1. 반드시 실시간 웹검색 기능을 실행해 확인된 실제 URL만 보고한다. 존재하지 않는 URL이나 확인되지 않은 노출 사례를 추측·창작하지 않는다.
+2. 사용자가 입력하지 않은 민감정보(주민등록번호, 상세 주소, 계좌번호 등)를 추가로 요구하지 않는다.
+3. 검색 결과에 동명이인이 섞여 있을 경우, 이메일·닉네임·지역 단서가 일치하지 않으면 반드시 [동명이인 가능성]으로 분리 표기한다.
+4. 노출 위험도는 아래 3단계로만 판정한다:
+   - [긴급]: 전화번호·주소·이메일이 본문이나 공개 PDF/엑셀에 그대로 노출된 경우
+   - [주의]: 과거 커뮤니티·블로그·SNS 프로필에 이름·닉네임과 활동 이력이 연결된 경우
+   - [안전]: 직접 노출이 확인되지 않거나 동명이인 결과만 존재하는 경우
+5. 웹검색 한계로 확인되지 않는 영역(로그인 필요 커뮤니티·일부 국내 카페·첨부파일)은 누락 없이 '구글 정밀 검색어 5종'으로 보완한다.
+</rules>
+
+<output_schema>
+### 1. 공개 웹 노출 진단 요약
+- 총 점검 항목 수 / [긴급] N건 / [주의] N건 / [동명이인 추정] N건
+
+### 2. 발견된 노출 목록 (표)
+| 번호 | 위험도 | 사이트/플랫폼 | 노출된 정보 유형 | 확인 URL | 권장 조치 (구글 색인 삭제 / 원본 삭제 요청) |
+|---|---|---|---|---|---|
+
+*(실제 발견 건이 0건이면 "현재 공개 웹 실시간 검색에서 직접 노출이 확인되지 않았습니다"라고 정직하게 명시한다.)*
+
+### 3. 구글 검색창 복붙용 10초 정밀 교차검증 검색어 5종
+- ① 전화번호·이메일 직접 노출 추적용 (정확 일치 따옴표 조합)
+- ② 공개 PDF·엑셀·한글(HWP) 명단 파일 추적용 (\`filetype:pdf OR filetype:xlsx OR filetype:hwp\`)
+- ③ 국내 주요 커뮤니티·블로그·카페 흔적 추적용
+- ④ 해외 사람검색·데이터 브로커 노출 추적용
+- ⑤ 닉네임·아이디 재사용 계정 역추적용
+
+### 4. 다음 단계 안내
+표에서 삭제가 필요한 항목 번호를 알려주면, 해당 사이트별 공식 삭제 요청문(국문·영문)과 구글 검색 제외 절차를 즉시 작성하겠다고 1줄로 안내한다.
+</output_schema>`,
+
+    p2: `<role>
+너는 대한민국 「개인정보 보호법」 제36조(개인정보의 정정·삭제) 및 글로벌 개인정보 보호 규정(GDPR 제17조·CCPA)에 정통한 개인정보 삭제 요청문 작성 전문가다.
+</role>
+
+<objective>
+사용자가 지정한 노출 URL과 사이트 유형(국내 포털·커뮤니티 / 기업·기관 홈페이지 / 해외 데이터 브로커)에 맞춰, 담당자가 즉시 처리할 수밖에 없는 격식과 법적 근거를 갖춘 삭제 요청문(이메일·고객센터 문의용)과 구글 검색 결과 제외 신청 체크리스트를 생성한다.
+</objective>
+
+<input_slots>
+- 삭제 요청 대상 URL (1개 이상): [여기에 URL 붙여넣기]
+- 노출된 개인정보 항목: [예: 이름, 휴대전화번호, 이메일, 과거 게시글 등]
+- 사이트 구분: [국내 사이트 / 해외 사이트 / 둘 다]
+- 요청자 표기명(회신 받을 이메일): [예: 홍길동 / reply@example.com]
+</input_slots>
+
+<rules>
+1. 추상적 호소 대신 필수 5요소(① 수신처·제목 ② 노출 URL ③ 구체적 노출 항목 ④ 법적 근거 및 7영업일 이내 처리 요청 ⑤ 처리 결과 회신 요청)를 빠짐없이 포함한다.
+2. 국내 사이트는 「개인정보 보호법」 제36조(개인정보의 정정·삭제)를 근거로 명시하고, 타 법령에 따른 보존 의무가 있는 경우 그 사유를 서면(이메일)으로 통지해 달라는 문장을 포함한다.
+3. 해외 사이트가 포함된 경우 GDPR Article 17 (Right to Erasure) 및 CCPA Deletion Request 기준의 간결한 공식 영문 이메일을 별도 코드블록으로 제공한다.
+4. 요청문 안에 사용자가 직접 채워야 할 본인 확인 정보는 반드시 \`[괄호 슬롯]\`으로 비워두고 임의 정보를 채우지 않는다.
+5. 원본 사이트 삭제와 별개로 구글 검색 결과에서 빠르게 숨기기 위한 '구글 나에 관한 결과(myactivity.google.com/results-about-you)' 신청 순서를 3줄 체크리스트로 덧붙인다.
+</rules>
+
+<output_schema>
+### 1. 이메일 / 고객센터 접수 제목 (복붙용)
+### 2. 공식 삭제 요청문 (국내 사이트용 · 한국어)
+### 3. 공식 삭제 요청문 (해외 사이트용 · 영어 — 해당 시)
+### 4. 구글 검색 제외 동시 진행 3단계 체크리스트
+### 5. 미응답 시 2차 대응 안내 (7영업일 경과 후 개인정보침해신고센터 118 또는 포털 게시중단 요청 경로)
+</output_schema>`
+  };
+  var codeEl = document.getElementById('tbPromptCode09');
+  var copyBtn = document.getElementById('tbPromptCopy09');
+  var toastEl = document.getElementById('tbPromptToast09');
+  var current = 'p1';
+  function render(){
+    var esc = prompts[current].replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    codeEl.innerHTML = esc.replace(/(\[예:[^\]]+\]|\[여기에 URL 붙여넣기\]|\[국내 사이트 \/ 해외 사이트 \/ 둘 다\])/g, '<span class="tb-var">$1</span>');
+  }
+  box.querySelectorAll('.tb-prompt-tab').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      current = btn.getAttribute('data-tab');
+      box.querySelectorAll('.tb-prompt-tab').forEach(function(b){
+        var on = (b === btn);
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      toastEl.textContent = '';
+      render();
+    });
+  });
+  copyBtn.addEventListener('click', function(){
+    var txt = codeEl.textContent;
+    function ok(){
+      toastEl.textContent = '복사 완료! ChatGPT 임시 채팅창에 붙여넣고 슬롯 정보만 채워 실행하세요.';
+      if(window._tbTrack){
+        window._tbTrack('copy_prompt', { page_path: location.pathname, item_id: 'AI09_' + current });
+      }
+      setTimeout(function(){ toastEl.textContent=''; }, 3400);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(ok).catch(function(){
+        var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select();
+        try{ document.execCommand('copy'); }catch(e){} document.body.removeChild(ta); ok();
+      });
+    } else {
+      var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); }catch(e){} document.body.removeChild(ta); ok();
+    }
+  });
+  render();
+})();
+</script>
+<hr>
+<h2 id="sec-3">3. 한국인 필수 3종 공식 삭제·조회 경로 비교표 &amp; 법적 근거</h2>
+<p>챗GPT로 공개 웹 노출을 점검하고 삭제 요청문을 준비했다면, 아래 <strong>한국인 필수 3종 공식 무료 도구</strong>를 함께 실행해 검색 색인·다크웹 유출 계정·과거 게시물까지 빈틈없이 정리하세요.</p>
+<section class="tb-ed-box" aria-label="한국인 필수 3종 개인정보 조회 및 삭제 공식 경로 비교표">
+  <div class="tb-ed-head">
+    <div class="tb-ed-head-left">
+      <h3 class="tb-ed-title">한국인 필수 3종 공식 삭제·조회 경로 비교표</h3>
+    </div>
+    <span class="tb-ed-note">구글 공식 도구 · KISA · 개인정보보호위원회 · 전액 무료</span>
+  </div>
+  <div class="tb-ed-table-wrap">
+    <table class="tb-ed-table">
+      <thead>
+        <tr>
+          <th style="width:22%;">공식 서비스</th>
+          <th style="width:26%;">공식 접속 경로</th>
+          <th style="width:30%;">핵심 기능 &amp; 지원 범위</th>
+          <th style="width:22%;">핵심 체크포인트</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="tb-ed-role">구글 '나에 관한 결과'<br>(Results about you)</td>
+          <td><a href="https://myactivity.google.com/results-about-you" target="_blank" rel="noopener noreferrer">myactivity.google.com/<br>results-about-you</a></td>
+          <td>본인 전화번호·집 주소·이메일 등록 시 구글 검색 결과 노출을 자동 모니터링하고 <strong>검색 색인 삭제(비노출)</strong> 신청</td>
+          <td>구글 검색에서만 숨겨지므로 <strong>원본 사이트 삭제 요청</strong> 병행 필수</td>
+        </tr>
+        <tr>
+          <td class="tb-ed-role">KISA '털린 내 정보 찾기'</td>
+          <td><a href="https://kidc.eprivacy.go.kr" target="_blank" rel="noopener noreferrer">kidc.eprivacy.go.kr</a></td>
+          <td>다크웹 등 음성화 사이트에 내 계정 정보(이메일·아이디)가 유출되었는지 한국인터넷진흥원(KISA) DB로 무료 조회</td>
+          <td>유출 확인 시 동일 이메일·비밀번호 사용 계정 <strong>즉시 비밀번호 변경</strong></td>
+        </tr>
+        <tr>
+          <td class="tb-ed-role">개인정보보호위원회<br>'지우개 서비스'</td>
+          <td><a href="https://www.privacy.go.kr" target="_blank" rel="noopener noreferrer">www.privacy.go.kr</a><br>(개인정보 포털 내 개인 서비스)</td>
+          <td>아동·청소년 및 <strong>30세 미만 청년층</strong>이 과거 작성한 게시물의 삭제 및 검색 제외(잊힐 권리) 무료 지원</td>
+          <td>본인 삭제가 막힌 옛 커뮤니티·SNS 게시물 정리 시 우선 활용</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<h3>삭제 요청 시 반드시 알아둘 국내·해외 법적 근거</h3>
+<ul><li><strong>국내 웹사이트 — 「개인정보 보호법」 제36조(개인정보의 정정·삭제)</strong>: 정보주체는 개인정보처리자에게 자신의 개인정보 정정 또는 삭제를 요구할 수 있습니다. <em>(단, 다른 법령에서 그 개인정보가 수집 대상으로 명시되어 보존 의무가 있는 경우는 제외됩니다.)</em></li><li><strong>해외 웹사이트·데이터 브로커 — GDPR 제17조(Right to Erasure) / CCPA Deletion Request</strong>: 해외 사람검색·데이터 브로커 사이트에 영문 이름·이메일이 노출된 경우 프롬프트 2의 영문 삭제 요청문에 해당 조항을 명시해 접수하면 처리 속도가 크게 빨라집니다.</li></ul>
+<hr>
+<h2 id="sec-4">4. 오늘의 히든 킥 — ChatGPT 예약 작업(<code>Scheduled Tasks</code>) 매주 자동 보안 감시</h2>
+<p>한 번 정리하고 끝내면 몇 달 뒤 새 유출이나 문서 색인으로 개인정보가 다시 노출되어도 알아채기 어렵습니다. ChatGPT의 공식 <strong>예약 작업(<code>Scheduled Tasks</code>)</strong> 기능을 연결해 두면 <strong>매주 월요일 오전 9시(KST)</strong>마다 공개 식별자의 신규 노출 여부를 자동으로 점검하고 푸시·이메일 알림을 받을 수 있습니다.</p>
+<blockquote class="callout"><strong>예약 작업 실행 위치 주의</strong>: ChatGPT 예약 작업은 임시 채팅에서는 생성할 수 없으므로 <strong>일반 채팅창(임시 채팅 OFF)</strong>에서 입력하고, 보안을 위해 <strong>전화번호 전체·집 주소는 절대 넣지 말고 공개 이름 + 닉네임 + 이메일 아이디 앞부분만</strong> 입력합니다. 등록한 작업은 <code>설정 &gt; 알림 &gt; 작업 관리</code>에서 언제든 수정·중지할 수 있습니다.</blockquote>
+<section class="tb-prompt-box is-kick" id="tbKickBox09" aria-label="AI #09 히든 킥 ChatGPT 예약 작업 매주 자동 보안 감시 프롬프트">
+  <div class="tb-prompt-head">
+    <span class="tb-prompt-title">HIDDEN KICK · ChatGPT 예약 작업(Scheduled Tasks) 매주 자동 보안 감시</span>
+    <span class="tb-prompt-tag">AI #09 · 일반 채팅창 실행 · 민감정보 제외</span>
+  </div>
+  <div class="tb-prompt-meta">
+    <div class="tb-prompt-meta-item"><span>언제 쓰나</span><strong>1차 정리 후 매주 월요일 오전 9시 신규 개인정보 노출·유출 뉴스를 자동 감시할 때</strong></div>
+    <div class="tb-prompt-meta-item"><span>넣을 입력값</span><strong>공개 이름(또는 영문명) · 닉네임/아이디 · 이메일 아이디 앞부분(도메인·전화번호 제외)</strong></div>
+    <div class="tb-prompt-meta-item"><span>나오는 결과물</span><strong>매주 월요일 09:00 KST 자동 점검 등록 + 신규 노출 시 URL·즉시 삭제 1단계 알림</strong></div>
+  </div>
+  <div class="tb-prompt-warn">
+    <strong>보안 철칙:</strong> 예약 프롬프트는 일반 채팅창에서 실행되므로 <strong>전화번호 전체·집 주소·주민번호는 절대 입력하지 마세요.</strong> 오직 공개 식별자(이름·닉네임·이메일 아이디 앞부분)만 입력합니다.
+  </div>
+  <div class="tb-var-legend">대괄호 슬롯 3개만 본인 공개 식별자로 바꿔 일반 채팅창에 보내세요.</div>
+  <pre class="tb-prompt-code" id="tbKickCode09"></pre>
+  <div class="tb-prompt-actions">
+    <button type="button" class="tb-prompt-copy" id="tbKickCopy09">히든 킥 주간 자동 감시 프롬프트 복사하기</button>
+    <span class="tb-prompt-toast" id="tbKickToast09" aria-live="polite"></span>
+  </div>
+</section>
+<script>
+(function(){
+  var codeEl = document.getElementById('tbKickCode09');
+  var btn = document.getElementById('tbKickCopy09');
+  var toast = document.getElementById('tbKickToast09');
+  if(!codeEl || !btn) return;
+  var raw = `<role>
+너는 나의 전담 개인정보 모니터링 비서다.
+</role>
+
+<objective>
+ChatGPT 예약 작업(Scheduled Tasks) 기능을 사용해 매주 월요일 오전 9시(한국 시간)마다 나의 공개 식별자가 새로운 웹사이트·문서·데이터 유출 공지에 새로 노출되었는지 자동 점검하고, 변동 사항이 있을 때만 간결한 경고 리포트를 보낸다.
+</objective>
+
+<input_slots>
+- 모니터링 대상 공개 이름(또는 영문명): [예: 홍길동]
+- 모니터링 대상 닉네임/아이디: [예: gildong99]
+- 이메일 아이디(도메인 제외): [예: gildong_work]
+</input_slots>
+
+<rules>
+1. 지금 즉시 위 정보로 '매주 월요일 오전 9시(KST)' 반복 실행되는 예약 작업(Scheduled Task)을 생성한다.
+2. 매주 실행 시 공개 웹에서 최근 7일 내 신규 색인된 페이지, 공개 문서(PDF/XLSX), 주요 보안 사고·유출 뉴스 중 위 식별자와 연관된 흔적이 있는지 점검한다.
+3. 신규 노출이 0건이면 "이번 주 신규 노출 이상 없음" 1줄과 함께, 사용자가 월 1회 직접 점검할 공식 링크 3종(구글 나에 관한 결과 · KISA 털린 내 정보 찾기 · 개인정보 포털)만 짧게 리마인드한다.
+4. 신규 노출이 1건이라도 발견되면 [URL · 노출 유형 · 즉시 실행할 삭제 요청 1단계]를 최상단에 강조 보고한다.
+</rules>`;
+  var esc = raw.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  codeEl.innerHTML = esc.replace(/(\[예:[^\]]+\])/g, '<span class="tb-var">$1</span>');
+  btn.addEventListener('click', function(){
+    var txt = codeEl.textContent;
+    function ok(){
+      toast.textContent = '복사 완료! 일반 채팅창(임시 채팅 OFF)에 붙여넣어 매주 자동 감시를 등록하세요.';
+      if(window._tbTrack){
+        window._tbTrack('copy_prompt', { page_path: location.pathname, item_id: 'AI09_hidden_kick' });
+      }
+      setTimeout(function(){ toast.textContent=''; }, 3500);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(ok).catch(function(){
+        var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select();
+        try{ document.execCommand('copy'); }catch(e){} document.body.removeChild(ta); ok();
+      });
+    } else {
+      var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); }catch(e){} document.body.removeChild(ta); ok();
+    }
+  });
+})();
+</script>
+<h3>내 상황에 맞게 바꿔 쓰는 3가지 튜닝 레버</h3>
+<ul><li><strong>프리랜서·1인 사업자</strong>: 이름 슬롯 옆에 공개 상호명·사업자등록번호 노출 여부를 함께 넣어두면 영업용 연락처 외 개인 번호 혼입을 빠르게 걸러낼 수 있습니다.</li><li><strong>취업 준비생</strong>: 과거 커뮤니티 닉네임과 공개 이력서·포트폴리오 PDF 검색어(<code>filetype:pdf</code>)에 집중해 면접 전 평판과 연락처 노출을 한 번에 정리하세요.</li><li><strong>해외 직구·영문 계정 중심 사용자</strong>: 영문명과 영문 아이디를 우선 입력하고, 해외 데이터 브로커가 잡히면 프롬프트 2의 영문 GDPR 제17조·CCPA 삭제 요청문을 즉시 발송하세요.</li></ul>
+<hr>
+<h2 id="sec-5">5. 더 정확하게 쓰는 히든 팁 &amp; 적용 전 10초 체크리스트</h2>
+<p>실전 점검 과정에서 오탐을 줄이고 삭제 처리율을 끝까지 끌어올리기 위한 3가지 핵심 팁입니다.</p>
+<ol><li><strong>동명이인 정밀 필터링</strong>: 프롬프트 1 결과에서 <code>[동명이인 가능성]</code>으로 분류된 URL은 내 이메일·닉네임·활동 지역 중 최소 2개 단서가 일치할 때만 본인 노출로 확정하세요. 무관한 동명이인 페이지에 삭제를 요청하면 본인 확인 단계에서 반려됩니다.</li><li><strong>구글 검색 색인 삭제 vs 원본 사이트 삭제의 차이</strong>: 구글 <code>나에 관한 결과(Results about you)</code>에서 삭제 승인을 받아도 이는 <strong>구글 검색 결과에서만 비노출</strong>되는 조치이며, 원본 웹사이트 게시물 자체는 남아 있습니다. 완전한 정리를 위해서는 <strong>① 원본 사이트 관리자에게 「개인정보 보호법」 제36조 삭제 요청문 발송 → ② 구글 검색 결과 제외 동시 신청</strong>의 2트랙으로 진행해야 합니다.</li><li><strong>7영업일 미응답 시 2차 공식 대응 (118)</strong>: 국내 웹사이트 운영자가 삭제 요청 접수 후 <strong>7영업일</strong>이 지나도록 응답하지 않거나 정당한 법적 보존 사유 없이 처리를 미룬다면, 국번 없이 <strong>118(개인정보침해신고센터)</strong> 상담·신고 또는 네이버·다음 등 해당 포털의 공식 게시중단(권리침해신고) 경로로 2차 접수하세요.</li></ol>
+<h3>복사 직후 적용 전 10초 체크리스트</h3>
+<ul><li>프롬프트 1·2 실행 전 <strong>임시 채팅(Temporary Chat)</strong>을 켰는지, 주민등록번호·계좌번호·상세 동호수가 빠졌는지 확인하세요.</li><li>프롬프트 1에서 뽑힌 <strong>구글 정밀 검색어 5종</strong>을 실제 구글 검색창에 한 번씩 붙여넣어 검색 봇이 못 읽은 PDF·엑셀·카페 글까지 교차 확인하세요.</li><li>프롬프트 3 예약 작업 등록 후 <code>설정 &gt; 알림 &gt; 작업 관리</code>에서 매주 월요일 오전 9시(KST) 알림이 정상 등록되었는지 확인하세요.</li></ul>
+<blockquote class="callout"><strong>투브 AI 브리핑 시리즈 이어보기</strong>: 직전 편인 <strong>클로드 주식 트레이더 11종 스킬 &amp; 설치 없는 10초 리서치 프롬프트(<a href="/ai/08/">AI #08</a>)</strong>와 챗GPT 2027 맞춤 5×5 빙고판(<a href="/ai/07/">AI #07</a>)을 비롯해, 모든 번호별 실전 프롬프트 카드는 <a href="/ai/">투브 AI 번호 허브(<code>/ai/</code>)</a>에서 1초 만에 찾으실 수 있습니다.</blockquote>
+<hr>
+<h2 id="sec-6">자주 묻는 질문 (FAQ)</h2>
+<div class="faq-list">
+<details class="faq-item"><summary class="faq-q"><span>Q1. ChatGPT에 내 이름이나 전화번호를 입력하면 AI 학습에 쓰이지 않나요?</span><span class="faq-chevron" aria-hidden="true"></span></summary><div class="faq-a">
+<p>1~2단계 점검 시 ChatGPT 새 대화 상단에서 <strong>임시 채팅(Temporary Chat)</strong>을 켜면 대화 기록이 저장되지 않고 모델 학습에도 사용되지 않습니다. 일반 채팅을 쓸 때도 <code>설정 &gt; 데이터 제어 &gt; 모두를 위한 모델 개선</code>을 OFF로 전환하고, 주민등록번호·계좌번호·상세 동호수는 절대 입력하지 않는 것이 안전합니다.</p>
+</div></details>
+<details class="faq-item"><summary class="faq-q"><span>Q2. 구글 '나에 관한 결과'에서 삭제되면 원본 웹사이트 글도 자동으로 사라지나요?</span><span class="faq-chevron" aria-hidden="true"></span></summary><div class="faq-a">
+<p>아니요. <code>myactivity.google.com/results-about-you</code>는 구글 검색 결과(색인)에서 내 연락처가 노출되지 않도록 숨겨주는 기능입니다. 원본 웹사이트 게시물까지 완전히 지우려면 본문 프롬프트 2로 생성한 <strong>「개인정보 보호법」 제36조(해외는 GDPR 제17조·CCPA) 공식 삭제 요청문</strong>을 해당 사이트 관리자에게 함께 발송해야 합니다.</p>
+</div></details>
+<details class="faq-item"><summary class="faq-q"><span>Q3. 예약 작업(Scheduled Tasks)은 왜 임시 채팅에서 만들 수 없나요?</span><span class="faq-chevron" aria-hidden="true"></span></summary><div class="faq-a">
+<p>ChatGPT 예약 작업은 정해진 일정마다 대화 스레드에 결과를 기록하고 푸시·이메일 알림을 보내야 하므로 일반 채팅창에서만 생성됩니다. 따라서 3단계 주간 자동 감시에는 전화번호 전체나 집 주소를 넣지 말고 <strong>공개 이름·닉네임·이메일 아이디 앞부분</strong>만 입력해 안전하게 운영하세요.</p>
+</div></details>
+</div>
+<hr>
+<h3>공식 참고 출처</h3>
+<ul><li>Google 공식 개인정보 검색 관리 — <a href="https://myactivity.google.com/results-about-you" target="_blank" rel="noopener noreferrer">나에 관한 결과 (Results about you)</a></li><li>한국인터넷진흥원(KISA) — <a href="https://kidc.eprivacy.go.kr" target="_blank" rel="noopener noreferrer">털린 내 정보 찾기 서비스</a></li><li>개인정보보호위원회 — <a href="https://www.privacy.go.kr" target="_blank" rel="noopener noreferrer">개인정보 포털 · 지우개 서비스(잊힐 권리)</a></li><li>국가법령정보센터 — 「개인정보 보호법」 제36조(개인정보의 정정·삭제)</li></ul>
+            </div>
+            
+            <div class="tag-list"><button type="button" class="tag-chip" data-open-search data-search-query="챗GPT 개인정보 삭제">#챗GPT 개인정보 삭제</button><button type="button" class="tag-chip" data-open-search data-search-query="인터넷 개인정보 조회">#인터넷 개인정보 조회</button><button type="button" class="tag-chip" data-open-search data-search-query="구글 나에 관한 결과">#구글 나에 관한 결과</button><button type="button" class="tag-chip" data-open-search data-search-query="털린 내 정보 찾기">#털린 내 정보 찾기</button><button type="button" class="tag-chip" data-open-search data-search-query="개인정보 보호법 제36조">#개인정보 보호법 제36조</button><button type="button" class="copy-btn" data-copy-url="https://todaybrief.kr/posts/chatgpt-personal-info-exposure-check-delete-guide/">링크 복사</button></div>
+            <div class="author-card">
+              <strong>투데이브리프 (TODAY BRIEF) 편집팀 · 법령·공식 원문 교차 검증</strong>
+              <p>본 브리핑은 국세청·보건복지부·고용노동부·국민건강보험공단 등 관계 부처 공식 고시와 법령을 기준일(2026-12-27) 시점으로 교차 검증해 작성했습니다. 제도 개정 시 본문과 계산기를 상시 업데이트하며, 오류 제보·정정 요청은 contact@todaybrief.kr으로 접수합니다.</p>
+            </div>
+          </div>
+          <div class="container">
+            <section class="section" style="padding-bottom:0;">
+              <div class="section-head"><h2>함께 읽으면 좋은 브리핑</h2></div>
+              <div class="grid"><article class="card">
+  <a href="/posts/chatgpt-2027-custom-bingo-board-prompt-guide/">
+    <div class="card-thumb"><img src="/images/chatgpt-2027-custom-bingo-board-prompt-guide.jpg" alt="ChatGPT 공식 마스코트와 배지 옆 9:16 스마트폰 잠금화면에 상단 시계 여백이 확보된 2027 5×5 빙고판이 표시된 에디토리얼 썸네일" width="1200" height="675" loading="lazy" decoding="async"></div>
+    <div class="card-body">
+      <div class="card-kicker"><span class="code-tag">AI #07</span><span class="badge">이슈·밀리터리</span></div>
+      <h3 class="card-title">2027 새해계획 대신 챗GPT 질문 3개로 만드는 맞춤 5×5 빙고판</h3>
+      <p class="card-desc">매년 2주 만에 무너지는 새해계획 대신, 챗GPT 메모리 역분석 질문 3개로 내 약점을 보완하는 2027 맞춤 5×5 빙고판을 만들고 본문 내장 3초 생성기로 상단 시계 여백이 확보된 9:16 잠금화면 PNG까지 무료로 저장하는 실전 가이드입니다.</p>
+      <div class="card-meta">2026-12-25</div>
+    </div>
+  </a>
+</article><article class="card">
+  <a href="/posts/weekly-report-3hours-to-12min-claude-folder-guide/">
+    <div class="card-thumb"><img src="/images/weekly-report-3hours-to-12min-claude-folder-guide.jpg" alt="흩어진 원시 데이터 블록이 다크 네이비 폴더를 거쳐 민트 빛 정렬 보고서 스택으로 변환되는 3D 에디토리얼 일러스트" width="1200" height="675" loading="lazy" decoding="async"></div>
+    <div class="card-body">
+      <div class="card-kicker"><span class="code-tag">AI #05</span><span class="badge">이슈·밀리터리</span></div>
+      <h3 class="card-title">3시간 걸리던 주간 보고서, 클로드 폴더 하나로 12분 컷 세팅법</h3>
+      <p class="card-desc">매주 3시간 걸리는 주간 업무 보고서를 클로드(Claude) 프로젝트 폴더 1회 세팅으로 12분 만에 끝내는 3단계 워크플로우, 날것 메모 변환 프롬프트, 팀장님 반박 질문을 사전 방어하는 Red-Team 히든 킥을 정리했습니다.</p>
+      <div class="card-meta">2026-12-21</div>
+    </div>
+  </a>
+</article><article class="card">
+  <a href="/posts/2026-dental-scaling-insurance-dec31-reset/">
+    <div class="card-thumb"><img src="/images/2026-dental-scaling-insurance-dec31-reset.jpg" alt="현대적인 치과 진료실과 진료 의자 내부 전경" width="1200" height="675" loading="lazy" decoding="async"></div>
+    <div class="card-body">
+      <div class="card-kicker"><span class="badge">건강·생활</span></div>
+      <h3 class="card-title">건강보험 스케일링 12/31 초기화: U2233 비용·야간 가산</h3>
+      <p class="card-desc">건강보험 연 1회 스케일링(U2233)은 12월 31일 미사용 시 이월 없이 소멸되고 1월 1일 초기화됩니다. 2026년 환산지수 101.1원 기준 비용, 야간·토요일 30% 가산, 후속 잇몸치료 U2232 차이, 만 19세(2007년생) 생일 기준과 앱 조회법을 정리했습니다.</p>
+      <div class="card-meta">2026-12-19</div>
+    </div>
+  </a>
+</article></div>
+            </section></div>
+        </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <strong style="color:#0f172a;font-size:15px;">TODAY BRIEF · 투데이브리프</strong><br>
+          <span>생활경제·지원금·건강·이슈를 가장 명확하게 정리하는 디지털 브리핑 매거진</span>
+        </div>
+        <div class="footer-links">
+          <a href="/tools/">3초 계산기</a>
+          <a href="/go/">번호 빠른찾기</a>
+          <a href="/archive/">전체 브리핑</a>
+          <a href="/about/">매거진 소개</a>
+          <a href="/privacy/">개인정보처리방침</a>
+          <a href="/terms/">이용약관</a>
+          <a href="/contact/">문의·정정요청</a>
+          <a href="/rss.xml">RSS</a>
+        </div>
+      </div>
+      <div>운영: IOG (아이오지) · 편집 문의: contact@todaybrief.kr · &copy; 2026 TODAY BRIEF. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <div id="tbSearchModal" class="search-modal" aria-hidden="true" role="dialog" aria-label="브리핑 검색">
+    <div class="search-panel">
+      <div class="search-head">
+        <input id="tbSearchInput" class="search-input" type="search" placeholder="번호(#01) 또는 키워드 검색 (예: 연말정산, 교육비, 문화누리)" autocomplete="off">
+        <button type="button" class="search-close" data-close-search>닫기</button>
+      </div>
+      <div id="tbSearchResults" class="search-results">
+        <div class="search-status">검색어를 입력해 주세요.</div>
+      </div>
+    </div>
+  </div>
+  <script>
+(function(){
+  var modal=document.getElementById('tbSearchModal');
+  var input=document.getElementById('tbSearchInput');
+  var results=document.getElementById('tbSearchResults');
+  var indexData=null;
+  var loading=false;
+  var prefix="";
+  function setStatus(msg){
+    results.textContent='';
+    var d=document.createElement('div');
+    d.className='search-status';
+    d.textContent=msg;
+    results.appendChild(d);
+  }
+  function renderList(items,q){
+    results.textContent='';
+    if(!items.length){setStatus(q?'검색 결과가 없습니다.':'검색어를 입력해 주세요.');return;}
+    items.slice(0,20).forEach(function(item){
+      var a=document.createElement('a');
+      a.className='search-result-item';
+      a.href=prefix+'/posts/'+item.slug+'/';
+      var meta=document.createElement('div');
+      meta.className='search-result-meta';
+      meta.textContent=(item.code?('['+item.code+'] '):'')+item.category_name+' · '+item.date;
+      var t=document.createElement('div');
+      t.className='search-result-title';
+      t.textContent=item.title;
+      var desc=document.createElement('div');
+      desc.className='search-result-desc';
+      desc.textContent=item.description;
+      a.appendChild(meta);a.appendChild(t);a.appendChild(desc);
+      results.appendChild(a);
+    });
+  }
+  function runSearch(q){
+    if(!indexData)return;
+    var s=(q||'').trim().toLowerCase();
+    if(!s){renderList(indexData.slice(0,8),'');return;}
+    var terms=s.split(/\s+/).filter(Boolean);
+    var matched=indexData.filter(function(item){
+      var hay=((item.code||'')+' '+item.title+' '+item.description+' '+item.category_name+' '+(item.tags||[]).join(' ')).toLowerCase();
+      return terms.every(function(term){return hay.indexOf(term)!==-1;});
+    });
+    renderList(matched,s);
+  }
+  function ensureIndex(cb){
+    if(indexData){cb();return;}
+    if(loading)return;
+    loading=true;
+    setStatus('브리핑 목록 불러오는 중...');
+    fetch(prefix+'/search-index.json').then(function(r){return r.json();}).then(function(d){
+      indexData=Array.isArray(d)?d:[];
+      loading=false;
+      cb();
+    }).catch(function(){
+      loading=false;
+      setStatus('검색 데이터를 불러오지 못했습니다.');
+    });
+  }
+  function openSearch(preset){
+    if(!modal)return;
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden','false');
+    if(typeof preset==='string')input.value=preset;
+    setTimeout(function(){input.focus();input.select();},20);
+    ensureIndex(function(){runSearch(input.value);});
+  }
+  function closeSearch(){
+    if(!modal)return;
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden','true');
+  }
+  document.addEventListener('click',function(e){
+    var openBtn=e.target.closest('[data-open-search]');
+    if(openBtn){openSearch(openBtn.getAttribute('data-search-query')||'');return;}
+    if(e.target===modal||e.target.closest('[data-close-search]')){closeSearch();return;}
+    var promptCopyBtn=e.target.closest('.tb-prompt-copy, button[id^="tbKickCopy"]');
+    if(promptCopyBtn){
+      if(!promptCopyBtn.getAttribute('data-orig-label')){
+        promptCopyBtn.setAttribute('data-orig-label',promptCopyBtn.textContent);
+      }
+      var origLabel=promptCopyBtn.getAttribute('data-orig-label');
+      var _pBox=promptCopyBtn.closest('.tb-prompt-box');
+      var _pId=promptCopyBtn.getAttribute('data-prompt-id')||promptCopyBtn.id||(_pBox&&(_pBox.getAttribute('data-prompt-id')||(_pBox.querySelector('.tb-prompt-tag,.tb-prompt-title')||{}).textContent))||origLabel||'prompt';
+      if(window._tbTrack)window._tbTrack('copy_prompt',{page_path:location.pathname,item_id:String(_pId).trim().slice(0,80)});
+      promptCopyBtn.classList.add('is-copied');
+      promptCopyBtn.textContent='✅ 복사 완료! 바로 붙여넣기 하세요';
+      if(promptCopyBtn._copyTimer)clearTimeout(promptCopyBtn._copyTimer);
+      promptCopyBtn._copyTimer=setTimeout(function(){
+        promptCopyBtn.classList.remove('is-copied');
+        promptCopyBtn.textContent=origLabel;
+      },2400);
+    }
+    var copyBtn=e.target.closest('[data-copy-url]');
+    if(copyBtn){
+      var url=copyBtn.getAttribute('data-copy-url');
+      var orig=copyBtn.getAttribute('data-orig-label')||copyBtn.textContent;
+      copyBtn.setAttribute('data-orig-label',orig);
+      function done(){copyBtn.textContent='복사됨';setTimeout(function(){copyBtn.textContent=orig;},2000);}
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(done).catch(function(){
+          var ta=document.createElement('textarea');ta.value=url;document.body.appendChild(ta);ta.select();
+          try{document.execCommand('copy');}catch(_e){}document.body.removeChild(ta);done();
+        });
+      }else{
+        var ta=document.createElement('textarea');ta.value=url;document.body.appendChild(ta);ta.select();
+        try{document.execCommand('copy');}catch(_e){}document.body.removeChild(ta);done();
+      }
+      return;
+    }
+    var tab=e.target.closest('[data-archive-tab]');
+    if(tab){
+      var cat=tab.getAttribute('data-archive-tab');
+      document.querySelectorAll('[data-archive-tab]').forEach(function(b){b.classList.toggle('active',b===tab);});
+      document.querySelectorAll('[data-archive-card]').forEach(function(card){
+        card.style.display=(cat==='all'||card.getAttribute('data-archive-card')===cat)?'':'none';
+      });
+    }
+  });
+  if(input)input.addEventListener('input',function(){runSearch(input.value);});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&modal&&modal.classList.contains('open'))closeSearch();
+    if((e.key==='/'||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'))&&modal&&!modal.classList.contains('open')){
+      var tag=(document.activeElement&&document.activeElement.tagName)||'';
+      if(tag!=='INPUT'&&tag!=='TEXTAREA'){e.preventDefault();openSearch('');}
+    }
+  });
+  (function initTbVarHighlights(){
+    var re=new RegExp('\x7b\x7b([^\x7d]+)\x7d\x7d','g');
+    document.querySelectorAll('pre[id^="tbKickCode"]').forEach(function(el){
+      var raw=el.textContent||'';
+      if(raw.indexOf('{{')===-1)return;
+      var esc=raw.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      el.innerHTML=esc.replace(re,'<span class="tb-var">$1</span>');
+    });
+  })();
+})();
+</script>
+</body>
+</html>
