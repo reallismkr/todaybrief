@@ -1392,6 +1392,15 @@
     .wish-form { flex-direction: column; }
     .wish-btn { width: 100%; }
   }
+
+/* TODAY BRIEF Home Shortcut Pill */
+.tb-home-pill{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 11px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:-0.01em;color:#0f766e;background:rgba(255,255,255,0.78);border:1px solid rgba(15,118,110,0.22);text-decoration:none;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .16s ease,border-color .16s ease,color .16s ease,transform .16s ease;white-space:nowrap;}
+.tb-home-pill:hover{background:#0f766e;border-color:#0f766e;color:#ffffff;transform:translateY(-1px);}
+.tb-home-pill .tb-home-short{display:none;}
+.tb-home-pill .tb-home-arrow{font-size:11px;line-height:1;opacity:.85;}
+html[data-mode="dark"] .tb-home-pill{color:#5eead4;background:rgba(30,41,59,0.72);border-color:rgba(94,234,212,0.28);}
+html[data-mode="dark"] .tb-home-pill:hover{background:#0f766e;border-color:#14b8a6;color:#ffffff;}
+@media (max-width:640px){.tb-home-pill{padding:0 8px;height:26px;font-size:11px;}.tb-home-pill .tb-home-full{display:none;}.tb-home-pill .tb-home-short{display:inline;}}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HHY2T8TDVH"></script>
 <script>
@@ -1417,6 +1426,7 @@ gtag('event', 'run_tool', { tool_name: '2027_planner' });
     <div class="brand-left">
       <span class="brand-year">2027</span>
       <span class="space-badge" id="spaceBadge">홈 · 주간 플래너</span>
+      <a class="tb-home-pill" href="https://todaybrief.kr/" title="TODAY BRIEF 매거진 홈으로 이동"><span class="tb-home-full">TODAY BRIEF</span><span class="tb-home-short">TB</span><span class="tb-home-arrow" aria-hidden="true">↗</span></a>
     </div>
     <div class="top-right">
       <!-- Global Undo / Redo -->
