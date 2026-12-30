@@ -6,6 +6,13 @@
     <description>생활경제·지원금·건강·이슈를 가장 명확하게 정리하는 디지털 브리핑 매거진</description>
     <language>ko</language>
     <item>
+      <title>2027 플래너 사지 마세요: 클로드로 3분 만에 나만의 웹 플래너 만들기</title>
+      <link>https://todaybrief.kr/posts/claude-2027-interactive-planner-artifacts-prompt-guide/</link>
+      <guid>https://todaybrief.kr/posts/claude-2027-interactive-planner-artifacts-prompt-guide/</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 +0900</pubDate>
+      <description>유료 노션 템플릿이나 종이 다이어리를 사지 않고도 Claude Artifacts 무료 기능과 복붙 프롬프트 2종만으로 오늘·건강·재정·비전 보드·월간 결산·라이트/다크 전환까지 작동하는 나만의 2027 인터랙티브 웹 플래너를 3분 만에 만드는 실전 가이드입니다.</description>
+    </item>
+    <item>
       <title>2027 건강보험료율 7.19% 동결인데 월급 줄어드는 이유: 장기요양 인상</title>
       <link>https://todaybrief.kr/posts/2027-health-insurance-rate-freeze-long-term-care-hike/</link>
       <guid>https://todaybrief.kr/posts/2027-health-insurance-rate-freeze-long-term-care-hike/</guid>
@@ -207,13 +214,6 @@
       <guid>https://todaybrief.kr/posts/2026-roks-jeongjo-the-great-kvls2-88cells/</guid>
       <pubDate>Tue, 15 Dec 2026 09:00:00 +0900</pubDate>
       <description>2026 RIMPAC에 데뷔한 정조대왕함(DDG-995) VLS가 세종대왕함(128셀)보다 적은 88셀로 설계된 공학적 이유를 해부합니다. 길이 9.8m·적재량 185% KVLS-II 24셀과 미국 알레이버크 Flight III 건조비 비교를 정리했습니다.</description>
-    </item>
-    <item>
-      <title>노로바이러스 12월 급증: 알코올 소독 불가 이유·락스 비율·실비 청구</title>
-      <link>https://todaybrief.kr/posts/2026-norovirus-winter-bleach-dilution-insurance/</link>
-      <guid>https://todaybrief.kr/posts/2026-norovirus-winter-bleach-dilution-insurance/</guid>
-      <pubDate>Tue, 15 Dec 2026 09:00:00 +0900</pubDate>
-      <description>2026년 12월 첫째 주 208명으로 3주 만에 2배 급증한 겨울 노로바이러스 장염의 핵심 대처법을 정리했습니다. 알코올 손소독제가 안 통하는 이유, 굴 85℃ 1분 가열 기준, 락스 1,000ppm·5,000ppm 희석법, 실손보험 통원 청구 서류까지 확인하세요.</description>
     </item>
   </channel>
 </rss>
