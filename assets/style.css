@@ -634,14 +634,24 @@ h1, h2, h3, h4 {
 .article-body code,
 .prose code {
   font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 0.92em;
-  font-weight: 600;
+  font-size: 0.88em;
+  font-weight: 500;
   color: #0f766e;
   background: #f1f5f9;
   border: 1px solid #e2e8f0;
-  padding: 2px 7px;
-  border-radius: 6px;
+  padding: 1px 6px;
+  border-radius: 5px;
   word-break: keep-all;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.article-body table code,
+.prose table code {
+  background: #eef6f5;
+  border: none;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-weight: 600;
 }
 .article-body pre code,
 .article-body .tb-prompt-code code {
@@ -718,17 +728,19 @@ h1, h2, h3, h4 {
 .article-figure { margin: 26px 0; }
 .article-figure img { border-radius: 10px; border: 1px solid var(--border); width: 100%; }
 .article-figure figcaption { margin-top: 8px; font-size: 13px; color: var(--subtle); text-align: center; }
-.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 22px 0 16px; border-radius: 10px; }
-table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.62; }
-th, td { border: 1px solid var(--border); padding: 12px 14px; text-align: left; vertical-align: top; word-break: keep-all; overflow-wrap: break-word; }
-th { background: var(--surface); font-weight: 700; color: var(--ink); white-space: nowrap; }
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 22px 0 18px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-card); }
+table { width: 100%; border-collapse: collapse; font-size: 14.8px; line-height: 1.65; }
+th, td { border: none; border-bottom: 1px solid var(--border); padding: 13px 16px; text-align: left; vertical-align: top; word-break: keep-all; overflow-wrap: break-word; }
+tbody tr:last-child td { border-bottom: none; }
+th { background: var(--surface); font-size: 13.5px; font-weight: 700; color: var(--muted); border-bottom: 1px solid var(--border-strong); white-space: nowrap; }
 thead tr[style*="background"] th { background: transparent !important; color: inherit; border-color: rgba(148, 163, 184, 0.25); }
-td:first-child { min-width: 132px; }
+td:first-child { min-width: 136px; font-weight: 600; color: var(--ink); }
 @media (max-width: 640px) {
   .article-body blockquote.callout { padding: 18px 18px; font-size: 16px; }
+  .table-wrap { box-shadow: inset -12px 0 12px -12px rgba(15, 23, 28, 0.14); }
   table { font-size: 13.5px; }
-  th, td { padding: 9px 10px; }
-  td:first-child { min-width: 104px; }
+  th, td { padding: 10px 12px; }
+  td:first-child { min-width: 112px; }
 }
 .tb-viz {
   margin: 28px 0;
