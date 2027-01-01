@@ -6,6 +6,13 @@
     <description>생활경제·지원금·건강·이슈를 가장 명확하게 정리하는 디지털 브리핑 매거진</description>
     <language>ko</language>
     <item>
+      <title>2027년 달라지는 제도 총정리: 월급·세금·지원금 7가지 핵심 변화</title>
+      <link>https://todaybrief.kr/posts/2027-new-year-money-tax-welfare-changes-guide/</link>
+      <guid>https://todaybrief.kr/posts/2027-new-year-money-tax-welfare-changes-guide/</guid>
+      <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+      <description>2027년 1월 1일부터 즉시 시행되는 최저임금 10,700원, 건강보험료 동결·장기요양 5.78% 인상, 기준 중위소득 6.70% 역대 최고 상향, 실업급여 하한액, 연말정산 1/15 개통과 자동차세 1월 연납 4.58% 할인까지 7대 핵심 변화를 한눈에 정리했습니다.</description>
+    </item>
+    <item>
       <title>2027 플래너 사지 마세요: 클로드로 3분 만에 나만의 웹 플래너 만들기</title>
       <link>https://todaybrief.kr/posts/claude-2027-interactive-planner-artifacts-prompt-guide/</link>
       <guid>https://todaybrief.kr/posts/claude-2027-interactive-planner-artifacts-prompt-guide/</guid>
@@ -207,13 +214,6 @@
       <guid>https://todaybrief.kr/posts/2026-insurance-premium-tax-credit-contractor-trap/</guid>
       <pubDate>Wed, 16 Dec 2026 09:00:00 +0900</pubDate>
       <description>연말정산 보장성보험료 세액공제(연 100만 원 한도·12%, 장애인전용 별도 15%)에서 맞벌이 부부가 0원 탈락하는 계약자·피보험자 불일치 규칙을 정리했습니다. 전세보증금 반환보증 3억 이하 공제, 태아보험 출생 전 제외, 자동차·실손보험 기준까지 확인하세요.</description>
-    </item>
-    <item>
-      <title>정조대왕함 VLS 88셀의 역설: 40셀 줄고 화력 키운 KVLS-II 해부</title>
-      <link>https://todaybrief.kr/posts/2026-roks-jeongjo-the-great-kvls2-88cells/</link>
-      <guid>https://todaybrief.kr/posts/2026-roks-jeongjo-the-great-kvls2-88cells/</guid>
-      <pubDate>Tue, 15 Dec 2026 09:00:00 +0900</pubDate>
-      <description>2026 RIMPAC에 데뷔한 정조대왕함(DDG-995) VLS가 세종대왕함(128셀)보다 적은 88셀로 설계된 공학적 이유를 해부합니다. 길이 9.8m·적재량 185% KVLS-II 24셀과 미국 알레이버크 Flight III 건조비 비교를 정리했습니다.</description>
     </item>
   </channel>
 </rss>
